@@ -1,0 +1,2784 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribhuwan Electronics — electronics, electrical and repairs</title>
+<meta name="description" content="Tribhuwan Electronics: mobiles, fans, wiring, switches, lighting, inverters and appliances, plus a repair and installation desk.">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M18 5L9 18h6l-1 9 9-13h-6l1-9z' fill='white'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   Tribhuwan Electronics — Material 3 Expressive rebuild
+   Layers: 1 tokens · 2 base · 3 type · 4 layout · 5 components
+           6 chrome (glass) · 7 views · 8 motion
+   Notes: every legacy token name is kept so the existing
+   markup and inline styles keep working.
+   ========================================================= */
+
+/* ---------- 1. tokens ---------- */
+:root{
+  color-scheme:only light;
+
+  /* M3 colour roles — light */
+  --primary:#6b5d00;
+  --on-primary:#ffffff;
+  --primary-container:#f6e7a6;
+  --on-primary-container:#211b00;
+
+  --tertiary:#8a4b00;
+  --on-tertiary:#ffffff;
+  --tertiary-container:#ffddb8;
+  --on-tertiary-container:#2c1600;
+
+  --error:#ba1a1a;
+  --error-container:#ffdad6;
+
+  --surface:#fbf9f2;
+  --surface-dim:#dbd8cd;
+  --surface-container-lowest:#ffffff;
+  --surface-container-low:#f6f3ea;
+  --surface-container:#f0ece2;
+  --surface-container-high:#eae6db;
+  --surface-container-highest:#e4e0d4;
+
+  --on-surface:#1b1a15;
+  --on-surface-variant:#47463c;
+  --outline:#78766a;
+  --outline-variant:#c9c6b8;
+
+  --success:#146c43;
+  --success-container:#c7f0d8;
+  --warning:#7a5900;
+  --warning-container:#ffe08c;
+
+  /* shape */
+  --r-xs:12px;
+  --r-sm:16px;
+  --r-md:20px;
+  --r:24px;
+  --r-lg:28px;
+  --r-xl:36px;
+  --r-full:999px;
+
+  /* motion — M3 emphasised easing + expressive spring */
+  --ease-emph:cubic-bezier(.2,0,0,1);
+  --ease-standard:cubic-bezier(.2,0,0,1);
+  --ease-spring:cubic-bezier(.34,1.42,.64,1);
+  --ease-out:cubic-bezier(.05,.7,.1,1);
+  --t:180ms var(--ease-standard);
+  --t-med:280ms var(--ease-emph);
+
+  /* elevation — M3 levels, softened for expressive */
+  --shadow:0 1px 2px rgba(27,27,33,.06),0 6px 16px rgba(27,27,33,.06);
+  --shadow-lg:0 12px 32px rgba(27,27,33,.14),0 2px 6px rgba(27,27,33,.06);
+  --shadow-xl:0 24px 64px rgba(27,27,33,.22);
+
+  /* legacy aliases used by markup + inline styles */
+  --bg:var(--surface);
+  --bg-soft:var(--surface-container-low);
+  --bg-elev:var(--surface-container-lowest);
+  --ink:var(--on-surface);
+  --ink-2:var(--on-surface-variant);
+  --ink-3:#5a584c;
+  --line:#e8e4d9;
+  --line-2:var(--outline-variant);
+  --accent:var(--primary);
+  --accent-ink:var(--on-primary);
+  --accent-soft:var(--primary-container);
+  --ok:var(--success);
+  --ok-soft:var(--success-container);
+  --warn:var(--warning);
+  --warn-soft:var(--warning-container);
+  --danger:var(--error);
+
+  --max:1120px;
+  --hdr:76px;
+  --tabs-h:44px;
+  --bar-bg:color-mix(in srgb,var(--surface) 86%,transparent);
+  --bar-blur:saturate(170%) blur(18px);
+  --font:"Roboto Flex","Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+
+[data-theme="dark"]{
+  color-scheme:dark;
+
+  --primary:#e2cb6d;
+  --on-primary:#3a3000;
+  --primary-container:#544700;
+  --on-primary-container:#f8e9a8;
+
+  --tertiary:#ffb86b;
+  --on-tertiary:#4a2800;
+  --tertiary-container:#6b3d00;
+  --on-tertiary-container:#ffdcbe;
+
+  --error:#ffb4ab;
+  --error-container:#93000a;
+  --on-error-container:#ffdad6;
+
+  --surface:#141410;
+  --surface-dim:#0f0f0b;
+  --surface-container-lowest:#0f0f0b;
+  --surface-container-low:#1c1c16;
+  --surface-container:#20201a;
+  --surface-container-high:#2a2a23;
+  --surface-container-highest:#35352d;
+
+  --on-surface:#e6e3d7;
+  --on-surface-variant:#c9c6b7;
+  --outline:#93917f;
+  --outline-variant:#47463a;
+
+  --success:#7bdcae;
+  --success-container:#005236;
+  --warning:#f5bf48;
+  --warning-container:#5c4300;
+
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.36);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);
+  --shadow-xl:0 28px 72px rgba(0,0,0,.7);
+
+  --ink-3:#b6b3a4;
+  --line:#2d2d25;
+  --line-2:var(--outline-variant);
+  --bg-elev:var(--surface-container-low);
+  --bar-bg:color-mix(in srgb,var(--surface) 72%,transparent);
+}
+
+/* ---------- 2. base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lock,body.lock{overflow:hidden}
+body{
+  margin:0;background:var(--surface);color:var(--on-surface);
+  font-family:var(--font);font-size:16px;line-height:1.65;
+  font-variation-settings:"opsz" 16;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-top:calc(var(--hdr) + var(--tabs-h));
+  transition:background var(--t-med),color var(--t-med);
+}
+body.no-tabs{padding-top:var(--hdr)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html{-webkit-tap-highlight-color:transparent}
+.tab,.btn,.chip,.seg-btn,.menu-link,.iconbtn,.tabbar{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--primary);color:var(--on-primary)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:var(--r-xs)}
+svg{flex:0 0 auto}
+svg:not([class]){width:18px;height:18px}
+.arrow{width:20px;height:20px;color:var(--ink-3);margin-left:auto;flex:0 0 auto;transition:transform var(--t-med),color var(--t)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:99px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- 3. type scale (expressive) ---------- */
+h1{
+  font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.035em;
+  font-weight:800;font-variation-settings:"opsz" 96,"wght" 800;
+  text-wrap:balance;
+}
+h2{
+  font-size:clamp(23px,3vw,31px);line-height:1.15;letter-spacing:-.028em;
+  font-weight:760;font-variation-settings:"opsz" 48,"wght" 760;
+  text-wrap:balance;
+}
+h3{font-size:17px;line-height:1.35;letter-spacing:-.012em;font-weight:650;text-wrap:pretty}
+h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.lead{font-size:17px;line-height:1.62;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--on-primary-container);background:var(--primary-container);
+  padding:7px 14px;border-radius:var(--r-full);
+}
+.small{font-size:14px;line-height:1.6}
+.tiny{font-size:12.5px;line-height:1.55}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.94em;letter-spacing:-.01em}
+.muted{color:var(--ink-2)}
+.dim{color:var(--ink-3)}
+.center{text-align:center}
+.hide{display:none !important}
+
+/* ---------- 4. layout ---------- */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.sec{padding:64px 0}
+.sec-sm{padding:36px 0}
+.stack{display:flex;flex-direction:column}
+.row{display:flex;align-items:center}
+.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}.gap-16{gap:16px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wrapf{flex-wrap:wrap}
+.mt-6{margin-top:6px}.mt-8{margin-top:8px}.mt-10{margin-top:10px}.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}.mt-32{margin-top:32px}
+.hr{height:1px;background:var(--line);margin:24px 0;border:0}
+
+/* ---------- 5a. buttons, links, ripple ---------- */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:48px;padding:0 26px;border-radius:var(--r-full);
+  font-size:15px;font-weight:650;letter-spacing:.005em;white-space:nowrap;
+  border:1px solid transparent;
+  transition:background var(--t),color var(--t),border-color var(--t),
+             border-radius 260ms var(--ease-spring),
+             transform 260ms var(--ease-spring),box-shadow var(--t-med);
+  will-change:transform;
+}
+.btn svg{width:19px;height:19px}
+.btn:hover{border-radius:var(--r-sm)}
+.btn:active{transform:scale(.955);border-radius:var(--r-xs)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 10px color-mix(in srgb,var(--primary) 30%,transparent)}
+.btn-primary:hover{background:color-mix(in srgb,var(--primary) 90%,var(--on-primary));box-shadow:0 6px 20px color-mix(in srgb,var(--primary) 38%,transparent)}
+.btn-ghost{border-color:var(--outline-variant);background:transparent;color:var(--on-surface)}
+.btn-ghost:hover{background:var(--surface-container-high);border-color:var(--outline)}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn-lg{height:56px;padding:0 32px;font-size:16px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn[disabled]:active{transform:none;border-radius:var(--r-full)}
+
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:currentColor;opacity:.22;transform:scale(0);
+  animation:ripple 620ms var(--ease-out) forwards;
+}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+.link{
+  color:var(--primary);font-weight:650;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  border-radius:var(--r-full);padding:2px 4px;
+  transition:gap var(--t-med),background var(--t);
+}
+.link svg{width:16px;height:16px;transition:transform var(--t-med)}
+.link:hover{background:var(--primary-container);gap:9px}
+.link:hover svg{transform:translateX(2px)}
+.back{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);
+  background:var(--surface-container-high);border-radius:var(--r-xs);
+  padding:8px 14px 8px 10px;transition:background var(--t),color var(--t),gap var(--t-med);
+}
+.back svg{width:17px;height:17px}
+.back:hover{color:var(--primary);background:var(--primary-container);gap:11px}
+
+/* ---------- 5b. chips, tags, notices ---------- */
+.chip{
+  position:relative;overflow:hidden;
+  height:38px;padding:0 16px;border-radius:var(--r-xs);
+  border:1px solid var(--outline-variant);background:transparent;
+  font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+  transition:background var(--t),color var(--t),border-color var(--t),
+             border-radius 240ms var(--ease-spring),transform 240ms var(--ease-spring);
+}
+.chip:hover{background:var(--surface-container-high);color:var(--on-surface);border-color:var(--outline)}
+.chip:active{transform:scale(.96);border-radius:var(--r-full)}
+.chip.on{background:var(--primary-container);border-color:transparent;color:var(--on-primary-container)}
+
+.iconchip{
+  width:32px;height:32px;border-radius:var(--r-xs);flex:0 0 auto;
+  display:grid;place-items:center;
+  background:var(--primary-container);color:var(--on-primary-container);
+}
+.iconchip svg{width:18px;height:18px}
+.iconchip.round{width:40px;height:40px;border-radius:var(--r-full)}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:650;padding:5px 11px;border-radius:var(--r-xs);
+  background:var(--surface-container-high);color:var(--on-surface-variant);
+}
+.tag.ok{background:var(--success-container);color:var(--on-surface)}
+.tag.acc{background:var(--primary-container);color:var(--on-primary-container)}
+.tag.warn{background:var(--warning-container);color:var(--on-surface)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.notice{
+  display:flex;gap:12px;padding:16px 18px;border-radius:var(--r-sm);
+  background:var(--primary-container);color:var(--on-primary-container);
+  font-size:14.5px;line-height:1.55;
+}
+.notice svg{width:19px;height:19px;margin-top:1px}
+.notice.warn{background:var(--warning-container);color:var(--on-surface)}
+.notice.warn svg{color:var(--warning)}
+.notice.ok{background:var(--success-container);color:var(--on-surface)}
+.notice.ok svg{color:var(--success)}
+
+/* ---------- 6a. app bar (glass) ---------- */
+.hdr{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:var(--bar-bg);
+  -webkit-backdrop-filter:var(--bar-blur);
+  backdrop-filter:var(--bar-blur);
+  border-bottom:1px solid transparent;
+  transition:background var(--t-med),border-color var(--t-med),box-shadow var(--t-med);
+}
+.hdr.scrolled{
+  border-bottom-color:var(--line);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--outline-variant) 40%,transparent),0 8px 24px rgba(27,27,33,.06);
+  background:color-mix(in srgb,var(--surface) 84%,transparent);
+}
+.hdr::after{
+  content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;
+  background:linear-gradient(to bottom,var(--surface) 0%,color-mix(in srgb,var(--surface) 60%,transparent) 40%,transparent 100%);
+  pointer-events:none;display:none;
+}
+body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
+.hdr-row{
+  display:grid;grid-template-columns:auto auto 1fr auto auto;
+  grid-template-areas:"menu brand search loc cart";
+  align-items:center;gap:12px;padding:8px 0 4px;
+}
+.only-m{display:none !important}
+
+.brand{grid-area:brand;justify-self:start;display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.bname{display:flex;flex-direction:column;line-height:1;gap:4px}
+
+.bname span:first-child,.bm-main{
+  font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+  font-size:16.5px;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;line-height:1;
+  color:var(--on-surface);
+}
+/* Electronics — quiet wide-tracked label under the name */
+.bname span:last-child,.bm-sub{
+  font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-3);line-height:1;
+  display:flex;align-items:center;gap:6px;
+}
+.bname span:last-child::before,.bm-sub::before{
+  content:"";width:14px;height:1.5px;border-radius:2px;background:var(--primary);flex:0 0 auto;
+}
+
+
+.brand-m{
+  grid-area:brand;justify-self:start;white-space:nowrap;min-width:0;
+  display:flex;flex-direction:column;gap:3px;line-height:1;
+}
+.brand-m .bm-main{font-size:16.5px;letter-spacing:.03em}
+.brand-m .bm-sub{font-size:8px;letter-spacing:.36em}
+
+.loc{
+  grid-area:loc;justify-self:end;display:flex;align-items:center;gap:5px;min-width:0;
+  height:30px;padding:0 10px 0 7px;border-radius:var(--r-full);
+  font-size:11.5px;font-weight:650;color:var(--on-surface);
+  background:var(--surface-container-high);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring);
+}
+.loc:hover{background:var(--primary-container);color:var(--on-primary-container);border-radius:var(--r-xs)}
+.loc svg{width:14px;height:14px;color:var(--primary);flex:0 0 auto}
+.loc span{overflow:hidden;text-overflow:ellipsis}
+
+.hdr-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:4px}
+.iconbtn{
+  width:40px;height:40px;border-radius:var(--r-full);display:grid;place-items:center;
+  color:var(--on-surface-variant);position:relative;
+  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+}
+.iconbtn:hover{background:var(--surface-container-high);color:var(--on-surface);border-radius:var(--r-sm)}
+.iconbtn:active{transform:scale(.92);border-radius:var(--r-xs)}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn.edge-l{
+  width:36px;height:36px;border-radius:var(--r-xs);
+  background:var(--surface-container-high);color:var(--on-surface);
+  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+}
+.iconbtn.edge-l svg{width:18px;height:18px}
+.iconbtn.edge-r{
+  grid-area:cart;width:36px;height:36px;border-radius:var(--r-xs);
+  background:var(--surface-container-high);color:var(--on-surface);
+  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+}
+.iconbtn.edge-r svg{width:18px;height:18px}
+.iconbtn.edge-r:hover{background:var(--primary-container);color:var(--on-primary-container)}
+.iconbtn.edge-l:hover{background:var(--primary-container);color:var(--on-primary-container)}
+.count{
+  position:absolute;top:-3px;right:-7px;min-width:17px;height:17px;padding:0 4px;border-radius:var(--r-full);
+  background:var(--primary);color:var(--on-primary);
+  box-shadow:0 0 0 2px var(--surface);
+  font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1;
+  pointer-events:none;
+  animation:pop 320ms var(--ease-spring);
+}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+
+/* search bar — M3 expressive search */
+.hsearch{
+  grid-area:search;position:relative;display:flex;align-items:center;gap:10px;
+  width:100%;min-width:0;height:48px;padding:0 8px 0 14px;
+  border:1px solid transparent;border-radius:var(--r-full);
+  background:var(--surface-container-high);
+  transition:background-color 130ms linear,border-color 130ms linear,box-shadow 130ms linear;
+}
+.hsearch:focus-within{
+  background:var(--surface-container-lowest);border-color:var(--primary);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent);
+}
+.hsearch > svg{width:20px;height:20px;color:var(--ink-2);flex:0 0 auto}
+.hsearch input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15.5px;font-weight:450}
+.hsearch input::placeholder{color:var(--ink-3)}
+.hsearch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.hsearch .clr{
+  width:32px;height:32px;border-radius:var(--r-full);display:grid;place-items:center;flex:0 0 auto;
+  color:var(--ink-2);background:var(--surface-container);transition:background var(--t),color var(--t),transform var(--t);
+}
+.hsearch .clr:hover{background:var(--surface-container-highest);color:var(--on-surface);transform:rotate(90deg)}
+.hsearch .clr svg{width:14px;height:14px}
+
+/* suggestions */
+.sug{
+  position:absolute;left:-1px;right:-1px;top:calc(100% + 10px);z-index:70;
+  background:color-mix(in srgb,var(--surface-container-lowest) 92%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xl);overflow-y:auto;max-height:min(62vh,440px);
+  padding:8px;
+  animation:sugIn 220ms var(--ease-spring) backwards;
+}
+@keyframes sugIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.sug a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);
+  transition:background var(--t),transform var(--t)}
+.sug a:hover,.sug a:focus-visible{background:var(--surface-container-high)}
+.sug .thumb{width:40px;height:40px;border-radius:var(--r-xs);background:var(--primary-container);
+  display:grid;place-items:center;color:var(--on-primary-container);flex:0 0 auto}
+.sug .thumb svg{width:20px;height:20px}
+.sug b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.sug span{font-size:12.5px;color:var(--ink-3)}
+.sug .none{padding:18px 14px;font-size:14px;color:var(--ink-2)}
+
+/* ---------- 6b. tabs ---------- */
+.tabbar{
+  position:fixed;top:calc(var(--hdr) - 1px);left:0;right:0;z-index:50;
+  background:var(--bar-bg);
+  -webkit-backdrop-filter:var(--bar-blur);backdrop-filter:var(--bar-blur);
+  transition:transform var(--t-med),opacity var(--t-med);
+}
+body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:none}
+.tabbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 70%,transparent),transparent);
+  pointer-events:none;
+}
+.tabbar-in{position:relative;display:flex;align-items:stretch;height:var(--tabs-h);gap:0}
+.tab-scroll{display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:0}
+.tab-scroll::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:6px;height:100%;padding:0 11px;flex:0 0 auto;
+  font-size:13.5px;font-weight:550;color:var(--ink-2);white-space:nowrap;
+  transition:color 160ms var(--ease-standard);
+}
+
+.tab::after{
+  content:"";position:absolute;left:11px;right:8px;bottom:0;height:3px;
+  border-radius:3px 3px 0 0;background:var(--primary);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform 340ms var(--ease-spring),opacity 200ms var(--ease-standard);
+  opacity:0;
+}
+.tab.on::after{transform:scaleX(1);opacity:1}
+.tab:hover{color:var(--on-surface)}
+.tab svg{width:18px;height:18px;color:currentColor;opacity:.9}
+.tab.on{color:var(--primary);background:transparent;font-weight:700}
+.tab.on svg{opacity:1}
+.sep{width:1px;height:18px;align-self:center;background:var(--line-2);flex:0 0 auto;margin:0 1px}
+.fade{position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity var(--t);z-index:3}
+.fade-l{left:0;background:linear-gradient(to right,var(--surface),transparent)}
+.fade-r{right:0;background:linear-gradient(to left,var(--surface),transparent)}
+.tabbar-in.show-l .fade-l{opacity:1}
+.tabbar-in.show-r .fade-r{opacity:1}
+
+/* ---------- 6d. side menu, drawer, scrim, dialog ---------- */
+.overlay{
+  position:fixed;inset:0;height:100vh;height:100dvh;z-index:95;
+  background:color-mix(in srgb,var(--surface-dim) 46%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;
+  transition:opacity 160ms linear;
+}
+.overlay.on{opacity:1;pointer-events:auto}
+
+.menu{
+  position:fixed;top:0;left:0;right:auto;bottom:0;height:auto;max-height:100dvh;width:min(340px,88%);
+  z-index:97;display:flex;flex-direction:column;
+  background:var(--surface-container-low);
+  border-radius:0 var(--r-lg) var(--r-lg) 0;
+  overflow:hidden;
+  box-shadow:-26px 0 0 0 var(--surface-container-low),var(--shadow-xl);
+  transform:translateX(-102%);
+  will-change:transform;
+  backface-visibility:hidden;
+  transition:transform 300ms cubic-bezier(.32,1.26,.62,1);
+}
+.menu.on{transform:none}
+.menu-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 14px 24px}
+.menu-head .iconbtn{background:var(--surface-container-high);color:var(--on-surface);width:36px;height:36px;border-radius:var(--r-full)}
+.menu-head .iconbtn:hover{background:var(--primary-container);color:var(--on-primary-container)}
+.menu-title{font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.menu-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 12px}
+.menu-link{
+  position:relative;overflow:hidden;
+  display:block;padding:14px 16px;border-radius:var(--r-sm);
+  font-size:16px;font-weight:650;color:var(--on-surface);
+  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+}
+.menu-link span{display:block;font-size:13px;font-weight:450;color:var(--ink-3);margin-top:3px;line-height:1.45}
+.menu-link:hover{background:var(--surface-container-high);border-radius:var(--r-lg)}
+.menu-link.on{background:var(--primary-container);color:var(--on-primary-container)}
+.menu-link.on span{color:color-mix(in srgb,var(--on-primary-container) 72%,transparent)}
+.menu-link:active{transform:scale(.985);border-radius:var(--r-xs)}
+.menu-foot{padding:16px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface-container) 70%,transparent)}
+
+.drawer{
+  position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(420px,94%);
+  z-index:96;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--surface-container-low);
+  border-radius:var(--r-lg) 0 0 var(--r-lg);
+  box-shadow:26px 0 0 0 var(--surface-container-low),var(--shadow-xl);
+  transform:translateX(102%);
+  will-change:transform;
+  backface-visibility:hidden;
+  transition:transform 300ms cubic-bezier(.32,1.26,.62,1);
+}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 14px 22px}
+.drawer-head .iconbtn,.modal-head .iconbtn{
+  width:36px;height:36px;border-radius:var(--r-full);
+  background:var(--surface-container-high);color:var(--on-surface);
+}
+.drawer-head .iconbtn:hover,.modal-head .iconbtn:hover{background:var(--primary-container);color:var(--on-primary-container)}
+.drawer-head b{font-size:19px;font-weight:750;letter-spacing:-.02em}
+.drawer-body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 20px calc(18px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface-container) 80%,transparent)}
+.drawer-foot:empty{display:none}
+
+.modal{position:fixed;inset:0;height:100vh;height:100dvh;z-index:110;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal-card{
+  background:var(--surface-container-low);
+  border-radius:var(--r-lg);width:100%;max-width:540px;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:var(--shadow-xl);
+  animation:sheetIn 380ms var(--ease-spring) backwards;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 12px 14px 24px;position:sticky;top:0;z-index:1;
+  background:color-mix(in srgb,var(--surface-container-low) 92%,transparent);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.modal-head b{font-size:19px;font-weight:750;letter-spacing:-.02em}
+.modal-body{padding:22px 24px 26px}
+.modal-body p{font-size:15px;color:var(--ink-2);margin-bottom:12px;line-height:1.7;max-width:66ch}
+
+/* ---------- 7a. hero ---------- */
+.hero{
+  position:relative;padding:56px 0 52px;
+  background:
+    radial-gradient(58% 70% at 10% 34%,color-mix(in srgb,var(--primary) 17%,transparent) 0%,transparent 72%),
+    radial-gradient(46% 62% at 92% 14%,color-mix(in srgb,var(--tertiary) 13%,transparent) 0%,transparent 74%);
+}
+.hero h1{max-width:22ch;margin-top:18px}
+.hero .lead{margin-top:18px;font-size:18px}
+
+/* ---------- 7b. product grid + cards ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.pgrid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.pcard{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--outline-variant) 45%,transparent);
+  border-radius:var(--r-lg);
+  background:var(--surface-container-lowest);
+  transition:transform 300ms var(--ease-spring),box-shadow var(--t-med);
+}
+.pcard:active{border-radius:var(--r-sm);transform:scale(.985)}
+@media(hover:hover){
+  .pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .pcard:hover .pmedia svg.art{transform:scale(1.08) rotate(-2deg)}
+  .pcard:hover .pmedia::after{opacity:1}
+}
+.pmedia{
+  position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(120% 100% at 20% 0%,var(--primary-container) 0%,transparent 60%),
+    radial-gradient(100% 100% at 90% 100%,var(--tertiary-container) 0%,transparent 55%),
+    var(--surface-container-low);
+}
+.pmedia::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity var(--t-med);
+  background:linear-gradient(120deg,transparent 40%,color-mix(in srgb,#fff 22%,transparent) 50%,transparent 60%);
+}
+.pmedia svg.art{
+  width:38%;height:38%;color:var(--on-primary-container);opacity:.88;
+  transition:transform 520ms var(--ease-spring);
+}
+.pmedia .tagline{
+  position:absolute;top:10px;left:10px;
+  font-size:10.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--on-surface-variant);
+  background:var(--surface-container-lowest);
+  padding:5px 9px;border-radius:var(--r-full);
+}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pname{font-size:15px;font-weight:650;line-height:1.4;letter-spacing:-.01em}
+.pname a{transition:color var(--t)}
+.pname a:hover{color:var(--primary)}
+.pmeta{font-size:12.5px;color:var(--ink-3)}
+.prow{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap;row-gap:6px}
+.price{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.mrp{font-size:13px;color:var(--ink-3);text-decoration:line-through}
+.off{font-size:12px;font-weight:750;color:var(--on-primary-container);background:var(--primary-container);padding:3px 8px;border-radius:var(--r-xs)}
+.padd{margin-top:auto;padding-top:14px}
+
+/* dark surfaces: keep the product media tint quieter */
+[data-theme="dark"] .pmedia,
+[data-theme="dark"] .pd-media{
+  background:
+    radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--primary-container) 62%,transparent) 0%,transparent 58%),
+    radial-gradient(100% 100% at 90% 100%,color-mix(in srgb,var(--tertiary-container) 38%,transparent) 0%,transparent 52%),
+    var(--surface-container-low);
+}
+[data-theme="dark"] .pmedia svg.art,
+[data-theme="dark"] .pd-media svg.art{color:var(--on-primary-container);opacity:.85}
+
+/* ---------- 7c. service cards, panels ---------- */
+.svc{
+  display:flex;gap:16px;padding:20px;border-radius:var(--r-lg);
+  background:var(--surface-container-low);
+  border:1px solid transparent;
+  transition:transform 320ms var(--ease-spring),background var(--t-med),box-shadow var(--t-med),border-color var(--t);
+}
+.svc:hover{background:var(--surface-container);transform:translateY(-3px);box-shadow:var(--shadow)}
+.svc:active{transform:scale(.99)}
+.svc .si{
+  width:52px;height:52px;border-radius:var(--r-sm);display:grid;place-items:center;flex:0 0 auto;
+  background:var(--primary-container);color:var(--on-primary-container);
+  transition:border-radius 320ms var(--ease-spring),transform 320ms var(--ease-spring);
+}
+.svc:hover .si{border-radius:var(--r-full);transform:rotate(-6deg)}
+.svc .si svg{width:26px;height:26px}
+.svc h3{margin-bottom:4px}
+.svc p{font-size:14px;color:var(--ink-2);line-height:1.55;max-width:52ch}
+.svc .arrow{transition:transform var(--t-med)}
+.svc:hover .arrow{transform:translateX(4px);color:var(--primary)}
+.price-tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--on-primary-container);background:var(--primary-container);padding:4px 10px;border-radius:var(--r-full)}
+.svcgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.svcgrid{grid-template-columns:1fr 1fr;gap:18px}}
+
+.panel{
+  border-radius:var(--r-lg);background:var(--surface-container-low);
+  border:1px solid color-mix(in srgb,var(--outline-variant) 40%,transparent);
+  overflow:hidden;
+}
+.panel-head{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-head h3{font-size:17px;font-weight:700}
+.panel-body{padding:0 22px 22px}
+.panel-body.stack{gap:14px}
+
+/* ---------- 7d. forms ---------- */
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:650;color:var(--ink-2);letter-spacing:.01em}
+.field .req{color:var(--error)}
+.input,.textarea,select.input{
+  width:100%;height:54px;border-radius:var(--r-sm);
+  border:1px solid var(--outline-variant);background:var(--surface-container-lowest);
+  padding:0 16px;font-size:15.5px;
+  transition:border-color var(--t),box-shadow var(--t-med),background var(--t),border-radius 260ms var(--ease-spring);
+}
+.textarea{height:auto;min-height:110px;padding:14px 16px;resize:vertical;line-height:1.6}
+.input:hover,.textarea:hover,select.input:hover{border-color:var(--outline)}
+.input:focus,.textarea:focus,select.input:focus{
+  outline:none;border-color:var(--primary);border-radius:var(--r-md);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 14%,transparent);
+  background:var(--surface-container-lowest);
+}
+.input.err,.textarea.err,select.input.err{border-color:var(--error);box-shadow:0 0 0 4px color-mix(in srgb,var(--error) 14%,transparent)}
+select.input{
+  appearance:none;cursor:pointer;padding-right:42px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23777680' stroke-width='2' stroke-linecap='round'><path d='M3 6l5 5 5-5'/></svg>");
+  background-repeat:no-repeat;background-position:right 16px center;
+}
+.err-msg{font-size:12.5px;color:var(--error);font-weight:600}
+.form-grid{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.checkline{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:2px 0 18px;line-height:1.55}
+.checkline input{accent-color:var(--primary);margin-top:4px;width:18px;height:18px}
+
+.seg-btn{
+  height:46px;border-radius:var(--r-full);border:1px solid var(--outline-variant);background:transparent;
+  font-size:14px;font-weight:650;color:var(--ink-2);
+  transition:background var(--t),border-color var(--t),color var(--t),border-radius 260ms var(--ease-spring);
+}
+.seg-btn:hover{border-color:var(--outline);color:var(--on-surface)}
+.seg-btn.on{border-color:transparent;background:var(--primary-container);color:var(--on-primary-container)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{
+  border:1px solid var(--outline-variant);border-radius:var(--r-md);padding:12px 14px;cursor:pointer;
+  transition:border-color var(--t),background var(--t),border-radius 260ms var(--ease-spring);font-size:14px;
+}
+.seg label:hover{border-color:var(--outline);background:var(--surface-container)}
+.seg label.on{border-color:transparent;background:var(--primary-container);color:var(--on-primary-container)}
+.seg label b{display:block;font-weight:700;font-size:14.5px}
+.seg label span{font-size:12.5px;color:var(--ink-2)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+
+/* ---------- 7e. product detail ---------- */
+.pd{display:grid;grid-template-columns:1fr;gap:28px;padding:24px 0 8px}
+@media(min-width:860px){.pd{grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}}
+.pd-media{
+  position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;
+  border-radius:var(--r-xl);
+  background:
+    radial-gradient(120% 90% at 15% 0%,var(--primary-container) 0%,transparent 62%),
+    radial-gradient(100% 90% at 95% 100%,var(--tertiary-container) 0%,transparent 58%),
+    var(--surface-container-low);
+}
+.pd-media svg.art{width:34%;height:34%;color:var(--on-primary-container);opacity:.9}
+.pd-media .brandline{position:absolute;left:20px;bottom:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--on-surface-variant);font-weight:700}
+.pd-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}
+.pd-price b{font-size:34px;font-weight:800;letter-spacing:-.035em}
+.buyrow{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;height:48px;border-radius:var(--r-full);background:var(--surface-container-high);overflow:hidden}
+.qty button{width:46px;height:100%;display:grid;place-items:center;color:var(--on-surface-variant);transition:background var(--t),color var(--t)}
+.qty button:hover{background:var(--surface-container-highest);color:var(--on-surface)}
+.qty span{min-width:38px;text-align:center;font-size:15px;font-weight:750}
+.spec-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec-table td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-table td:first-child{color:var(--ink-2);width:42%;padding-right:16px}
+.spec-table tr:last-child td{border-bottom:0}
+
+/* ---------- 7f. cart lines ---------- */
+.citem{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.citem:last-child{border-bottom:0}
+.citem .cthumb{width:58px;height:58px;border-radius:var(--r-xs);background:var(--primary-container);display:grid;place-items:center;flex:0 0 auto}
+.citem .cthumb svg{width:26px;height:26px;color:var(--on-primary-container)}
+.citem .cmain{flex:1;min-width:0}
+.citem .cname{display:block;font-size:14.5px;font-weight:600;line-height:1.35;transition:color var(--t)}
+.citem .cname:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.citem .cthumb{transition:background var(--t),transform var(--t)}
+.citem .cthumb:hover{background:color-mix(in srgb,var(--primary-container) 70%,var(--surface-container-high));transform:scale(1.04)}
+.citem .cline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.qty-sm{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-full);background:var(--surface-container-high);overflow:hidden}
+.qty-sm button{width:34px;height:100%;display:grid;place-items:center;color:var(--on-surface-variant)}
+.qty-sm button:hover{background:var(--surface-container-highest);color:var(--on-surface)}
+.qty-sm span{min-width:30px;text-align:center;font-size:13.5px;font-weight:700}
+.iconbtn-sm{width:34px;height:34px;border-radius:var(--r-full);display:grid;place-items:center;color:var(--ink-3);transition:background var(--t),color var(--t)}
+.iconbtn-sm:hover{background:var(--error-container);color:var(--error)}
+.totrow{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-2);padding:5px 0}
+.totrow.grand{font-size:19px;font-weight:800;color:var(--on-surface);padding-top:14px;margin-top:8px;border-top:1px solid var(--line);letter-spacing:-.02em}
+.empty{padding:56px 16px;text-align:center;color:var(--ink-2)}
+.empty svg{width:44px;height:44px;color:var(--ink-3);margin:0 auto 14px}
+
+/* ---------- 7g. footer ---------- */
+.foot{
+  border-top:1px solid var(--line);background:var(--surface-container-low);
+  padding:56px 0 0;margin-top:0;
+}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
+.fcol:last-child{grid-column:1/-1}
+@media(min-width:860px){.fgrid{grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.fcol:last-child{grid-column:auto}}
+.fcol h4{margin-bottom:14px}
+.fcol a,.fcol button{display:block;font-size:14px;color:var(--ink-2);padding:8px 0;text-align:left;transition:color var(--t),transform var(--t)}
+.fcol a:hover,.fcol button:hover{color:var(--primary);transform:translateX(3px)}
+.fbrand-name{display:block;font-size:20px;font-weight:780;letter-spacing:-.03em;line-height:1.2}
+.fbrand-name span{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-top:4px}
+.ftag{font-size:13.5px;color:var(--ink-3);line-height:1.6}
+.faddr{font-size:14px;color:var(--ink-2);line-height:1.65;margin-top:12px}
+.fbrand .ftag{margin-top:8px}
+.fbottom{
+  border-top:1px solid var(--line);margin-top:36px;padding:18px 0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--ink-3);
+}
+.fbottom .fmeta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.build{font-family:ui-monospace,monospace;font-size:11.5px;opacity:.9}
+
+/* ---------- 7h. timeline, steps, accordion ---------- */
+.timeline{display:flex;flex-direction:column}
+.tl{display:flex;gap:14px;position:relative;padding-bottom:22px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.tl:last-child::before{display:none}
+.tldot{
+  width:26px;height:26px;border-radius:50%;border:2px solid var(--outline-variant);
+  background:var(--surface-container-lowest);display:grid;place-items:center;flex:0 0 auto;z-index:1;color:var(--ink-3);
+  transition:background var(--t-med),border-color var(--t-med),color var(--t-med),transform 300ms var(--ease-spring);
+}
+.tldot svg{width:13px;height:13px}
+.tl.done .tldot{border-color:var(--success);background:var(--success-container);color:var(--on-surface)}
+.tl.now .tldot{border-color:var(--primary);background:var(--primary);color:var(--on-primary);transform:scale(1.08)}
+.tl b{font-size:14.5px;display:block;font-weight:700}
+.tl span{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.steps{display:grid;gap:18px}
+.step{position:relative;padding-left:44px}
+.step .n{
+  position:absolute;left:0;top:0;width:30px;height:30px;border-radius:var(--r-xs);
+  background:var(--primary-container);color:var(--on-primary-container);
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+  transition:border-radius 300ms var(--ease-spring);
+}
+.step:hover .n{border-radius:var(--r-full)}
+.step b{display:block;font-size:15px;font-weight:700}
+.step span{font-size:14px;color:var(--ink-2);line-height:1.55}
+
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item:last-child{border-bottom:0}
+.acc-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 4px;text-align:left;font-size:15.5px;font-weight:650;border-radius:var(--r-xs);
+  transition:color var(--t),background var(--t),padding var(--t);
+}
+.acc-q:hover{color:var(--primary)}
+.acc-q svg{width:20px;height:20px;color:var(--ink-3);transition:transform 320ms var(--ease-spring),color var(--t)}
+.acc-item.open .acc-q{color:var(--primary)}
+.acc-item.open .acc-q svg{transform:rotate(135deg);color:var(--primary)}
+.acc-a{display:none;padding:0 4px 20px;font-size:15px;color:var(--ink-2);line-height:1.7;max-width:68ch}
+.acc-item.open .acc-a{display:block;animation:accIn 300ms var(--ease-emph) backwards}
+@keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- 7i. misc ---------- */
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);padding:20px 0 0;flex-wrap:wrap}
+.crumb a{transition:color var(--t);padding:3px 0}
+.crumb a:hover{color:var(--primary)}
+.crumb svg{width:14px;height:14px}
+.two{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:860px){.two{grid-template-columns:1.12fr .88fr;gap:40px;align-items:start}}
+.sticky{position:static}
+@media(min-width:860px){.sticky{position:sticky;top:calc(var(--hdr) + 20px)}
+body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
+.ord{
+  border-radius:var(--r-lg);overflow:hidden;background:var(--surface-container-low);
+  border:1px solid color-mix(in srgb,var(--outline-variant) 40%,transparent);margin-bottom:16px;
+}
+.ord-h{padding:16px 20px;background:var(--surface-container);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ord-b{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.ordline{display:flex;justify-content:space-between;gap:14px;font-size:14.5px}
+
+/* ---------- scroll surfaces: edge fade ---------- */
+.menu-body,.drawer-body,.modal-card,.sug{
+  --ft:0px;--fb:0px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);
+}
+
+/* ---------- 7j. snackbars ---------- */
+.toasts{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;
+  display:flex;flex-direction:column-reverse;gap:10px;width:min(440px,calc(100% - 28px));pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--on-surface) 92%,transparent);color:var(--surface);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  font-size:14.5px;font-weight:550;box-shadow:var(--shadow-lg);
+  animation:tin 320ms var(--ease-spring) backwards;
+}
+[data-theme="dark"] .toast{background:color-mix(in srgb,var(--primary-container) 92%,transparent);color:var(--on-primary-container)}
+.toast svg{width:18px;height:18px}
+.toast-count{
+  margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:var(--r-full);
+  background:color-mix(in srgb,currentColor 20%,transparent);
+  font-size:12.5px;font-weight:800;line-height:1;
+  display:none;place-items:center;overflow:hidden;
+}
+.toast-count.show{display:grid}
+.toast-count.bump{animation:countBump 340ms var(--ease-spring)}
+@keyframes countBump{
+  0%{transform:scale(.55);opacity:.3}
+  55%{transform:scale(1.18)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes tin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- unstyled wrappers the views rely on ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card{border-radius:var(--r-md);background:var(--surface-container);border:1px solid color-mix(in srgb,var(--outline-variant) 40%,transparent)}
+.sres{display:flex;align-items:center;gap:12px}
+
+/* ---------- 8. motion ---------- */
+
+/* scroll-driven slide-in: content enters from the side you scrolled from.
+   `translate` (not `transform`) so hover lifts keep working. */
+.reveal{opacity:0}
+.reveal.in{animation:slideIn 340ms var(--ease-spring) both}
+@keyframes slideIn{
+  from{opacity:0;translate:0 calc(var(--dir,1) * 26px)}
+  to{opacity:1;translate:0 0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+
+@media(max-width:899px){:root{--hdr:126px}}
+
+/* ---------- mobile chrome (last) ---------- */
+@media(max-width:719px){
+  .only-m{display:flex !important}
+  .only-d{display:none !important}
+  .hdr-row{grid-template-columns:auto 1fr auto auto;grid-template-areas:"menu brand loc cart" "search search search search";gap:8px;padding:9px 0 2px}
+  .hdr-actions{display:none !important}
+  .hsearch{height:44px}
+  .hdr,.tabbar{background:var(--bar-bg);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px)}
+  .hsearch input{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec{padding:44px 0}
+  .hero{padding:44px 0 40px}
+  .hero .lead{font-size:16.5px}
+  .pgrid{gap:12px}
+  .pmedia{aspect-ratio:16/10}
+  .pmedia svg.art{width:34%;height:34%}
+  .pmedia .tagline{top:7px;left:7px;font-size:9px;padding:3px 7px}
+  .pbody{padding:9px 10px 10px;gap:3px}
+  .pname{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pmeta{font-size:11.5px}
+  .prow{margin-top:5px;gap:6px;row-gap:2px;min-height:0}
+  .price{font-size:15.5px}
+  .mrp{font-size:11.5px}
+  .off{font-size:10.5px;padding:2px 6px}
+  .padd{padding-top:8px}
+  .padd .btn{height:34px;padding:0 12px;font-size:13px;border-radius:var(--r-full)}
+  .modal{padding:0;align-items:flex-end}
+  .modal-card{max-width:100%;max-height:90dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;animation-name:sheetUp}
+  @keyframes sheetUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .toasts{bottom:24px}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&family=Playfair+Display:wght@600;700&display=swap">
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr-row">
+      <button class="iconbtn edge-l" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z"/></svg>
+      </button>
+
+      <a class="brand only-d" href="#/" aria-label="Tribhuwan Electronics home">
+        <span class="bname"><span>Tribhuwan</span><span>Electronics</span></span>
+      </a>
+
+      <a class="brand-m only-m" href="#/" aria-label="Tribhuwan Electronics home"><span class="bm-main">Tribhuwan</span><span class="bm-sub">Electronics</span></a>
+
+      <button class="loc" id="locBtn" aria-label="Delivery location">
+        <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm-28 74q-14-5-25-15-65-60-115-117t-83.5-110.5q-33.5-53.5-51-103T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 45-17.5 94.5t-51 103Q698-301 648-244T533-127q-11 10-25 15t-28 5q-14 0-28-5Zm28-448Zm56.5 56.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5Z"/></svg>
+        <span id="locText">Pune 411001</span>
+      </button>
+
+      <button class="iconbtn edge-r" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h440q17 0 28.5 11.5T760-320q0 17-11.5 28.5T720-280H280q-45 0-68-39.5t-2-78.5l54-98-144-304H80q-17 0-28.5-11.5T40-840q0-17 11.5-28.5T80-880h65q11 0 21 6t15 17l27 57Zm134 280h280-280Z"/></svg>
+          <span class="count" id="cartCount" style="display:none">0</span>
+        </button>
+
+      <form class="hsearch" id="hForm" role="search">
+        <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+        <input id="hq" type="search" placeholder="Search products, brands, services" aria-label="Search" autocomplete="off">
+        <button class="clr hide" id="hqClear" type="button" aria-label="Clear search">
+          <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+        </button>
+        <div class="sug hide" id="sug" role="listbox" aria-label="Search suggestions"></div>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <a class="fbrand-name" href="#/">Tribhuwan<span>Electronics</span></a>
+        <p class="ftag">Electronics · Electrical · Repairs</p>
+        <p class="faddr">Shop 12, Main Market Road<br>Near Bus Stand, Pune 411001</p>
+      </div>
+
+      <div class="fcol">
+        <h4>Contact</h4>
+        <a href="tel:+919876543210">+91 98765 43210</a>
+        <a href="mailto:shop@Tribhuwan.example">shop@Tribhuwan.example</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Main%20Market%20Road%20Pune" target="_blank" rel="noopener">Get directions</a>
+        <p class="ftag mt-6">Mon–Sat 10am–9pm<br>Sun 11am–6pm</p>
+      </div>
+
+      <div class="fcol">
+        <h4>Policies</h4>
+        <button data-act="policy" data-key="warranty">Warranty</button>
+        <button data-act="policy" data-key="returns">Returns</button>
+        <button data-act="policy" data-key="privacy">Privacy</button>
+        <button data-act="policy" data-key="terms">Terms</button>
+      </div>
+    </div>
+
+    <div class="fbottom">
+      <span>© 2026 Tribhuwan Electronics · GSTIN 27ABCDE1234F1Z5</span>
+      <span class="fmeta-row">
+        <button id="resetBtn" class="link tiny">Reset demo data</button>
+        <span class="build" id="buildStamp">v7.1.0</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+
+
+<!-- menu -->
+<aside class="menu" id="menu" aria-label="Menu">
+  <div class="menu-head">
+    <span class="menu-title">Menu</span>
+    <button class="iconbtn" data-act="close" aria-label="Close menu">
+      <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+    </button>
+  </div>
+  <nav class="menu-body">
+    <a class="menu-link" href="#/me">Accounts<span>Profile, orders, theme, address</span></a>
+    <a class="menu-link" href="#/orders">My orders<span>Past purchases</span></a>
+    <a class="menu-link" href="#/services">Services<span>Repair, install, maintain</span></a>
+    <a class="menu-link" href="#/s/amc">Maintenance<span>Annual maintenance plans</span></a>
+    <a class="menu-link" href="#/track">Track a repair<span>Ticket status</span></a>
+    <a class="menu-link" href="#/contact">Contact us<span>Address, hours, phone</span></a>
+    <a class="menu-link" href="#/faq">Help &amp; FAQ<span>Warranty, returns, delivery</span></a>
+    <a class="menu-link" href="#/about">About us<span>Shop, staff and policies</span></a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-ghost btn-block" href="tel:+919876543210">Call the shop</a>
+    <p class="tiny dim center mt-10">Mon–Sat 10am–9pm · Sun 11am–6pm</p>
+  </div>
+</aside>
+
+<!-- cart -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head">
+    <b>Cart</b>
+    <button class="iconbtn" data-act="close" aria-label="Close cart">
+      <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b id="modalTitle">Details</b>
+      <button class="iconbtn" data-act="close" aria-label="Close">
+        <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* =========================================================
+   Tribhuwan Electronics — demo data
+   Edit products, categories, services and policies here.
+   (Shop name lives in the header, footer and <title>.)
+   ========================================================= */
+
+const STORE = {
+  phone: "+91 98765 43210",
+  whatsapp: "+91 98765 43210",
+  email: "shop@Tribhuwan.example",
+  address: "Shop 12, Main Market Road, Near Bus Stand, Pune, Maharashtra 411001",
+  gst: "27ABCDE1234F1Z5",
+  mapsQuery: "Main Market Road Pune",
+};
+
+const CATEGORIES = [
+  { id: "mobiles", name: "Mobiles & Tablets", icon: "phone" },
+  { id: "fans", name: "Fans & Cooling", icon: "fan" },
+  { id: "wiring", name: "Wires & Cables", icon: "wire" },
+  { id: "switches", name: "Switches & Sockets", icon: "switch" },
+  { id: "lighting", name: "Lighting & LED", icon: "bulb" },
+  { id: "appliances", name: "Home Appliances", icon: "plug" },
+  { id: "power", name: "Inverters & Batteries", icon: "battery" },
+  { id: "security", name: "CCTV & Security", icon: "camera" },
+  { id: "accessories", name: "Chargers & Accessories", icon: "cable" }
+];
+
+const PRODUCTS = [
+  // ---------- mobiles ----------
+  { id: "mob-01", name: "Redmi Note 13 5G (8GB / 128GB)", brand: "Redmi", cat: "mobiles", price: 17999, mrp: 20999, rating: 4.4, reviews: 218, stock: 6, badge: "Bestseller",
+    specs: { Display: "6.67\" AMOLED, 120Hz", Processor: "MediaTek Dimensity 6080", Camera: "108MP + 8MP + 2MP", Battery: "5000 mAh, 33W", RAM: "8 GB", Storage: "128 GB", OS: "Android 13, MIUI 14" }, warranty: "1 year brand warranty" },
+  { id: "mob-02", name: "Samsung Galaxy M14 5G (4GB / 128GB)", brand: "Samsung", cat: "mobiles", price: 12499, mrp: 15499, rating: 4.2, reviews: 341, stock: 4, badge: "Value pick",
+    specs: { Display: "6.6\" PLS LCD, 90Hz", Processor: "Exynos 1330", Camera: "50MP + 2MP + 2MP", Battery: "6000 mAh, 25W", RAM: "4 GB", Storage: "128 GB", OS: "Android 13" }, warranty: "1 year brand warranty" },
+  { id: "mob-03", name: "realme Narzo 60x (6GB / 128GB)", brand: "realme", cat: "mobiles", price: 13999, mrp: 16999, rating: 4.3, reviews: 176, stock: 0, badge: "",
+    specs: { Display: "6.72\" LCD, 120Hz", Processor: "Dimensity 6100+", Camera: "50MP + 2MP", Battery: "5000 mAh, 33W", RAM: "6 GB", Storage: "128 GB", OS: "Android 13" }, warranty: "1 year brand warranty" },
+  { id: "mob-04", name: "Refurbished iPhone 12 (64GB) — Grade A", brand: "Apple", cat: "mobiles", price: 27999, mrp: 39900, rating: 4.6, reviews: 88, stock: 2, badge: "Refurb",
+    specs: { Display: "6.1\" Super Retina XDR", Processor: "A14 Bionic", Camera: "12MP + 12MP", Battery: "Health 88%+", RAM: "4 GB", Storage: "64 GB", OS: "iOS 17", Condition: "Grade A — minor frame marks" }, warranty: "6 months shop warranty" },
+  { id: "mob-05", name: "Tablet 10.1\" Wi-Fi 4GB / 64GB", brand: "Lenovo", cat: "mobiles", price: 11499, mrp: 14999, rating: 4.1, reviews: 64, stock: 3, badge: "",
+    specs: { Display: "10.1\" IPS, 60Hz", Processor: "MediaTek Helio G80", Camera: "8MP rear, 5MP front", Battery: "5100 mAh", RAM: "4 GB", Storage: "64 GB", OS: "Android 12" }, warranty: "1 year brand warranty" },
+
+  // ---------- fans ----------
+  { id: "fan-01", name: "1200mm Ceiling Fan — 5 Star BEE", brand: "Havells", cat: "fans", price: 2199, mrp: 2899, rating: 4.5, reviews: 512, stock: 14, badge: "Bestseller",
+    specs: { Sweep: "1200 mm", Speed: "390 RPM", Power: "50 W", "Air delivery": "230 CMM", Blades: "3, aluminium", Rating: "5 star BEE", Colour: "Brown / White" }, warranty: "2 years + 5 years motor" },
+  { id: "fan-02", name: "Table Fan 400mm High Speed", brand: "Bajaj", cat: "fans", price: 1549, mrp: 1999, rating: 4.2, reviews: 231, stock: 9, badge: "",
+    specs: { Sweep: "400 mm", Speed: "2100 RPM", Power: "55 W", Type: "Table / pedestal mount", Blades: "3, plastic", Warranty: "1 year" }, warranty: "1 year" },
+  { id: "fan-03", name: "Exhaust Fan 250mm Kitchen", brand: "Crompton", cat: "fans", price: 1149, mrp: 1499, rating: 4.3, reviews: 148, stock: 11, badge: "",
+    specs: { Sweep: "250 mm", Speed: "1350 RPM", Power: "40 W", "Air delivery": "700 m³/hr", Mount: "Wall / window", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "fan-04", name: "BLDC Ceiling Fan with Remote", brand: "Atomberg", cat: "fans", price: 3499, mrp: 4599, rating: 4.6, reviews: 402, stock: 5, badge: "Low power",
+    specs: { Sweep: "1200 mm", Power: "28 W", Speed: "360 RPM", Control: "Remote + boost mode", Savings: "Up to 65% vs normal fan", Warranty: "2 + 3 years" }, warranty: "2 years + 3 years motor" },
+  { id: "fan-05", name: "Fan Regulator — Step Type (5 step)", brand: "Anchor", cat: "fans", price: 349, mrp: 449, rating: 4.0, reviews: 97, stock: 26, badge: "",
+    specs: { Type: "Step regulator", Steps: "5", Load: "Up to 100 W", Fit: "Standard modular plate", Warranty: "1 year" }, warranty: "1 year" },
+
+  // ---------- wiring ----------
+  { id: "wir-01", name: "1.5 sq mm FR House Wire — 90m Coil", brand: "Polycab", cat: "wiring", price: 1849, mrp: 2199, rating: 4.7, reviews: 620, stock: 18, badge: "Bestseller",
+    specs: { Size: "1.5 sq mm", Length: "90 m", Insulation: "FR PVC, 1100V grade", Conductor: "Electrolytic copper", Use: "Light points, fans", Colour: "Red / Black / Green" }, warranty: "Manufacturer spec" },
+  { id: "wir-02", name: "2.5 sq mm FR House Wire — 90m Coil", brand: "Polycab", cat: "wiring", price: 2899, mrp: 3399, rating: 4.7, reviews: 388, stock: 12, badge: "",
+    specs: { Size: "2.5 sq mm", Length: "90 m", Insulation: "FR PVC, 1100V grade", Conductor: "Electrolytic copper", Use: "Sockets, AC points", Colour: "Red / Black" }, warranty: "Manufacturer spec" },
+  { id: "wir-03", name: "4 sq mm Copper Wire — 90m Coil", brand: "Finolex", cat: "wiring", price: 4299, mrp: 4999, rating: 4.6, reviews: 142, stock: 7, badge: "",
+    specs: { Size: "4 sq mm", Length: "90 m", Insulation: "FR PVC", Conductor: "Copper", Use: "Main line, geyser, AC", Warranty: "Manufacturer spec" }, warranty: "Manufacturer spec" },
+  { id: "wir-04", name: "CCTV Cable 3+1 Coaxial — 90m", brand: "D-Link", cat: "wiring", price: 1599, mrp: 1899, rating: 4.3, reviews: 76, stock: 8, badge: "",
+    specs: { Type: "3+1 coaxial", Length: "90 m", Shielding: "Copper braid", Use: "Analogue / HD CCTV", Warranty: "1 year" }, warranty: "1 year" },
+  { id: "wir-05", name: "Casing & Capping 25mm — 3m (pack of 10)", brand: "Precision", cat: "wiring", price: 449, mrp: 599, rating: 4.1, reviews: 54, stock: 22, badge: "",
+    specs: { Size: "25 mm", Length: "3 m per piece", Pack: "10 pieces", Material: "PVC", Use: "Surface wiring" }, warranty: "—" },
+
+  // ---------- switches ----------
+  { id: "swi-01", name: "Modular Switch 6A — Pack of 10", brand: "Anchor Roma", cat: "switches", price: 549, mrp: 699, rating: 4.4, reviews: 310, stock: 34, badge: "",
+    specs: { Rating: "6 A, 240 V", Type: "One-way switch", Pack: "10 pieces", Series: "Roma Classic", Finish: "White" }, warranty: "1 year" },
+  { id: "swi-02", name: "16A Socket with Shutter — Pack of 5", brand: "Legrand", cat: "switches", price: 899, mrp: 1099, rating: 4.5, reviews: 122, stock: 16, badge: "",
+    specs: { Rating: "16 A, 240 V", Type: "6-pin socket, child shutter", Pack: "5 pieces", Series: "Myrius", Finish: "White" }, warranty: "2 years" },
+  { id: "swi-03", name: "8-Module Modular Plate with Frame", brand: "Havells", cat: "switches", price: 349, mrp: 449, rating: 4.2, reviews: 88, stock: 19, badge: "",
+    specs: { Modules: "8", Material: "Polycarbonate", Frame: "Included", Series: "Reo", Finish: "White" }, warranty: "1 year" },
+  { id: "swi-04", name: "MCB Single Pole 16A — C Curve", brand: "Schneider", cat: "switches", price: 289, mrp: 379, rating: 4.6, reviews: 205, stock: 41, badge: "",
+    specs: { Poles: "1", Rating: "16 A", Curve: "C", "Breaking capacity": "10 kA", Series: "Acti9" }, warranty: "2 years" },
+  { id: "swi-05", name: "Distribution Board 8-Way SPN", brand: "Havells", cat: "switches", price: 1299, mrp: 1599, rating: 4.3, reviews: 63, stock: 6, badge: "",
+    specs: { Ways: "8", Type: "SPN, double door", Material: "Metal, powder coated", Mount: "Wall", Warranty: "2 years" }, warranty: "2 years" },
+
+  // ---------- lighting ----------
+  { id: "lig-01", name: "9W LED Bulb B22 — Pack of 4", brand: "Philips", cat: "lighting", price: 449, mrp: 640, rating: 4.6, reviews: 980, stock: 52, badge: "Bestseller",
+    specs: { Power: "9 W", Base: "B22 pin", Lumens: "900 lm", Colour: "Cool daylight 6500K", Life: "15,000 hours", Pack: "4 bulbs" }, warranty: "1 year replacement" },
+  { id: "lig-02", name: "20W LED Batten Tube Light 4ft", brand: "Wipro", cat: "lighting", price: 399, mrp: 549, rating: 4.4, reviews: 431, stock: 28, badge: "",
+    specs: { Power: "20 W", Length: "4 ft", Lumens: "2000 lm", Colour: "Cool daylight", Mount: "Surface / hang", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "lig-03", name: "12W LED Panel Light Round", brand: "Syska", cat: "lighting", price: 329, mrp: 449, rating: 4.3, reviews: 267, stock: 24, badge: "",
+    specs: { Power: "12 W", Shape: "Round, recessed", Lumens: "1080 lm", "Cut-out": "150 mm", Colour: "Cool daylight", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "lig-04", name: "Solar Street Light 60W with Panel", brand: "Havells", cat: "lighting", price: 5499, mrp: 6999, rating: 4.2, reviews: 41, stock: 4, badge: "Outdoor",
+    specs: { Power: "60 W", Panel: "Poly 6V / 15W", Battery: "Li-ion 12Ah", Backup: "10–12 hrs", Sensor: "Motion + dusk to dawn", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "lig-05", name: "Emergency LED Inverter Bulb 12W", brand: "Orient", cat: "lighting", price: 699, mrp: 899, rating: 4.1, reviews: 156, stock: 15, badge: "",
+    specs: { Power: "12 W", Backup: "Up to 4 hours", Base: "B22", Charging: "Auto, 8 hrs", Use: "Power cut light", Warranty: "1 year" }, warranty: "1 year" },
+
+  // ---------- appliances ----------
+  { id: "app-01", name: "Mixer Grinder 750W — 3 Jars", brand: "Bajaj", cat: "appliances", price: 2899, mrp: 3799, rating: 4.4, reviews: 674, stock: 8, badge: "Bestseller",
+    specs: { Power: "750 W", Jars: "3 (1.5L, 1L, 0.4L)", Speed: "3 + pulse", Blades: "Stainless steel", Body: "ABS plastic", Warranty: "2 years" }, warranty: "2 years product + 5 years motor" },
+  { id: "app-02", name: "Instant Water Geyser 3L", brand: "Crompton", cat: "appliances", price: 3699, mrp: 4899, rating: 4.3, reviews: 288, stock: 5, badge: "",
+    specs: { Capacity: "3 L", Power: "3000 W", Pressure: "6.5 bar", Body: "Rust-free ABS", Safety: "Auto cut-off, thermal cut-out", Warranty: "2 years + 5 years tank" }, warranty: "2 years" },
+  { id: "app-03", name: "Steam Iron 1400W Ceramic Plate", brand: "Philips", cat: "appliances", price: 1199, mrp: 1599, rating: 4.5, reviews: 392, stock: 13, badge: "",
+    specs: { Power: "1400 W", Plate: "Ceramic", Steam: "Burst + spray", Tank: "220 ml", Cord: "1.8 m", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "app-04", name: "Electric Kettle 1.5L Stainless", brand: "Prestige", cat: "appliances", price: 899, mrp: 1299, rating: 4.3, reviews: 517, stock: 20, badge: "",
+    specs: { Capacity: "1.5 L", Power: "1500 W", Body: "Stainless steel", Safety: "Auto shut-off, boil dry cut", Warranty: "1 year" }, warranty: "1 year" },
+  { id: "app-05", name: "Room Air Cooler 55L with Ice Chamber", brand: "Symphony", cat: "appliances", price: 8499, mrp: 10999, rating: 4.2, reviews: 133, stock: 3, badge: "Seasonal",
+    specs: { Capacity: "55 L", "Air flow": "3000 m³/hr", Blower: "Yes", "Ice chamber": "Yes", Power: "190 W", Warranty: "1 year" }, warranty: "1 year" },
+
+  // ---------- power ----------
+  { id: "pow-01", name: "Sine Wave Inverter 1100VA", brand: "Luminous", cat: "power", price: 6999, mrp: 8999, rating: 4.5, reviews: 264, stock: 6, badge: "Bestseller",
+    specs: { Capacity: "1100 VA", Output: "Pure sine wave", Supports: "1 battery, 1 fan + 3 lights + TV", Charging: "Smart, 15A", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "pow-02", name: "Tubular Inverter Battery 150Ah", brand: "Exide", cat: "power", price: 14499, mrp: 17999, rating: 4.6, reviews: 191, stock: 4, badge: "",
+    specs: { Capacity: "150 Ah", Type: "Tubular, C10", Backup: "4–5 hrs at 400W", Water: "Low maintenance", Warranty: "36 months (24+12)" }, warranty: "36 months" },
+  { id: "pow-03", name: "Voltage Stabilizer 4kVA for AC", brand: "V-Guard", cat: "power", price: 3299, mrp: 4299, rating: 4.4, reviews: 158, stock: 7, badge: "",
+    specs: { Capacity: "4 kVA", Range: "130–290 V", Type: "Digital display", Use: "1.5 ton AC", Warranty: "3 years" }, warranty: "3 years" },
+  { id: "pow-04", name: "UPS 600VA for Desktop / Router", brand: "APC", cat: "power", price: 2799, mrp: 3499, rating: 4.3, reviews: 209, stock: 9, badge: "",
+    specs: { Capacity: "600 VA / 360 W", Backup: "15–20 min typical", Outlets: "3 (2+1 surge)", Type: "Line interactive", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "pow-05", name: "Solar Panel 540W Mono PERC", brand: "Adani", cat: "power", price: 13499, mrp: 15999, rating: 4.5, reviews: 37, stock: 2, badge: "Installation",
+    specs: { Power: "540 Wp", Cells: "144 half-cut mono PERC", Efficiency: "21.2%", Frame: "Anodised aluminium", Warranty: "25 years performance" }, warranty: "12 years product" },
+
+  // ---------- security ----------
+  { id: "sec-01", name: "2MP HD CCTV Dome Camera (Indoor)", brand: "Hikvision", cat: "security", price: 1699, mrp: 2299, rating: 4.5, reviews: 244, stock: 12, badge: "Bestseller",
+    specs: { Resolution: "2 MP, 1080p", Lens: "3.6 mm fixed", "Night vision": "20 m IR", Body: "Dome, indoor", Power: "12V DC", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "sec-02", name: "4-Channel DVR with 1TB HDD", brand: "CP Plus", cat: "security", price: 6499, mrp: 8499, rating: 4.4, reviews: 97, stock: 5, badge: "",
+    specs: { Channels: "4", Resolution: "1080p Lite", Storage: "1 TB pre-installed", Remote: "Mobile app view", Ports: "HDMI + VGA", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "sec-03", name: "Smart Wi-Fi Doorbell Camera", brand: "TP-Link", cat: "security", price: 3499, mrp: 4499, rating: 4.3, reviews: 118, stock: 6, badge: "",
+    specs: { Resolution: "2K", View: "160° wide", Storage: "microSD up to 256GB", Power: "Battery / wired", App: "Two-way talk", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "sec-04", name: "Smart Door Lock — Fingerprint + PIN", brand: "Godrej", cat: "security", price: 11999, mrp: 14999, rating: 4.4, reviews: 62, stock: 3, badge: "Installation",
+    specs: { Unlock: "Fingerprint, PIN, card, key, app", Capacity: "100 users", Power: "8 AA batteries", Backup: "USB-C emergency", Warranty: "2 years" }, warranty: "2 years" },
+  { id: "sec-05", name: "Smoke Detector with 85dB Alarm", brand: "Honeywell", cat: "security", price: 899, mrp: 1199, rating: 4.2, reviews: 74, stock: 14, badge: "",
+    specs: { Sensor: "Photoelectric", Alarm: "85 dB", Power: "9V battery", Coverage: "40 sq m", Warranty: "1 year" }, warranty: "1 year" },
+
+  // ---------- accessories ----------
+  { id: "acc-01", name: "65W GaN Fast Charger (USB-C)", brand: "Anker", cat: "accessories", price: 2499, mrp: 3299, rating: 4.6, reviews: 386, stock: 11, badge: "",
+    specs: { Output: "65 W total", Ports: "2× USB-C, 1× USB-A", Tech: "GaN II, PD 3.0", Use: "Laptop + phone", Warranty: "18 months" }, warranty: "18 months" },
+  { id: "acc-02", name: "20000mAh Power Bank 22.5W", brand: "Mi", cat: "accessories", price: 1799, mrp: 2499, rating: 4.4, reviews: 742, stock: 17, badge: "Bestseller",
+    specs: { Capacity: "20000 mAh", Output: "22.5 W max", Ports: "2× USB-A, 1× USB-C", Input: "18 W", Display: "LED indicators", Warranty: "6 months" }, warranty: "6 months" },
+  { id: "acc-03", name: "Braided USB-C Cable 1.5m (Pack of 2)", brand: "boAt", cat: "accessories", price: 449, mrp: 799, rating: 4.2, reviews: 519, stock: 38, badge: "",
+    specs: { Length: "1.5 m", Type: "USB-C to USB-C", Current: "60 W", Build: "Nylon braided", Pack: "2 cables", Warranty: "6 months" }, warranty: "6 months" },
+  { id: "acc-04", name: "Extension Board 6A — 6 Socket + 2 USB", brand: "Anchor", cat: "accessories", price: 649, mrp: 899, rating: 4.3, reviews: 233, stock: 21, badge: "",
+    specs: { Sockets: "6 (6A)", USB: "2 ports, 2.4A", Cord: "1.8 m", Surge: "Yes", Switch: "Master", Warranty: "1 year" }, warranty: "1 year" },
+  { id: "acc-05", name: "Tempered Glass + Case Combo", brand: "VoltFix", cat: "accessories", price: 399, mrp: 699, rating: 4.1, reviews: 604, stock: 45, badge: "",
+    specs: { Glass: "9H tempered, 2.5D", Case: "Silicone, shock proof", Fit: "Ask for your model", Warranty: "Free re-install" }, warranty: "Fit guarantee" }
+];
+
+const REPAIR_ISSUES = [
+  { id: "r-screen", group: "Mobile", name: "Screen / display replacement", from: 899, to: 6499, time: "2–4 hrs" },
+  { id: "r-battery", group: "Mobile", name: "Battery replacement", from: 599, to: 2499, time: "30–60 min" },
+  { id: "r-charging", group: "Mobile", name: "Charging port / not charging", from: 449, to: 1499, time: "1–3 hrs" },
+  { id: "r-water", group: "Mobile", name: "Water damage cleaning", from: 699, to: 1999, time: "24 hrs" },
+  { id: "r-board", group: "Mobile", name: "Motherboard / chip level", from: 1499, to: 4999, time: "2–4 days" },
+  { id: "r-software", group: "Mobile", name: "Software, flashing, pattern lock", from: 299, to: 899, time: "1–2 hrs" },
+  { id: "r-fan", group: "Fan", name: "Fan motor / capacitor / winding", from: 349, to: 1299, time: "1 day" },
+  { id: "r-regulator", group: "Fan", name: "Fan regulator / speed issue", from: 199, to: 549, time: "Same day" },
+  { id: "r-wiring", group: "Electrical", name: "House wiring / point addition", from: 299, to: 1499, time: "Same day" },
+  { id: "r-switch", group: "Electrical", name: "Switch, socket or MCB fault", from: 149, to: 699, time: "Same day" },
+  { id: "r-inverter", group: "Power", name: "Inverter / battery service", from: 499, to: 2499, time: "1–2 days" },
+  { id: "r-geyser", group: "Appliance", name: "Geyser element / thermostat", from: 449, to: 1899, time: "1 day" },
+  { id: "r-mixer", group: "Appliance", name: "Mixer motor / coupler / jar", from: 299, to: 1299, time: "1 day" },
+  { id: "r-cctv", group: "Security", name: "CCTV install / realign / DVR", from: 399, to: 2499, time: "Same day" },
+  { id: "r-stabilizer", group: "Power", name: "Stabilizer / UPS repair", from: 399, to: 1699, time: "1–2 days" }
+];
+
+const REPAIR_STATUSES = [
+  { key: "received", label: "Received" },
+  { key: "diagnosed", label: "Diagnosed" },
+  { key: "approved", label: "Approved" },
+  { key: "repair", label: "In repair" },
+  { key: "testing", label: "Quality check" },
+  { key: "ready", label: "Ready" }
+];
+
+const FAQS = [
+  { q: "Do you repair devices you did not sell?", a: "Yes. We service any brand and any model, whether or not you bought it from us. Only the warranty terms change — a device still under brand warranty is better routed through the brand's service centre, and we will tell you if that is the case." },
+  { q: "How does the repair estimate work?", a: "Diagnosis is free. After the fault is found we send an estimate on WhatsApp with parts and labour listed separately. Work starts only after you reply with approval. If the fault turns out different from the estimate, we send a revised one before touching anything." },
+  { q: "Is there a charge if the device cannot be repaired?", a: "No repair charge. If a part is unavailable or the board is beyond economic repair, we return the device as it came and charge nothing for diagnosis. You only pay if a repair was actually done." },
+  { q: "What warranty do you give on repairs?", a: "30 days on labour, and the part's own warranty on spares (usually 3 to 12 months depending on the component). The warranty slip with the part serial number is stapled to your job sheet." },
+  { q: "Can I get a GST invoice?", a: "Yes, on every sale and every service. Share your GSTIN at billing or add it in the checkout notes and it appears on the invoice." },
+  { q: "Do you offer EMI or pay-later?", a: "Card EMI on purchases above ₹5,000 with major bank cards, and UPI / cash / card at the counter. EMI tenure and interest depend on your bank; we show the monthly amount before you pay." },
+  { q: "What is the return policy on products?", a: "Seven days for unused products in original packaging with the bill. Sealed items only, except where the item was dead on arrival — in that case we replace it, no questions asked. Cut wire, opened bulbs and installed fittings cannot be returned." },
+  { q: "Do you deliver, and what does it cost?", a: "Free delivery within 6 km on orders above ₹999; ₹49 below that. Larger items such as coolers, inverters and batteries are delivered and installed by our own staff, usually the same day." },
+  { q: "Can I track my repair?", a: "Yes. Every booking gets a ticket number like VFX-R-0007. Enter it on the Track page and you will see the live stage: received, diagnosed, approved, in repair, quality check, ready." },
+  { q: "Do you buy old devices or batteries?", a: "We take old inverter batteries in exchange with a value based on weight and age. For phones and laptops we give an exchange quote against a new purchase — bring the device and charger." }
+];
+
+const POLICIES = {
+  warranty: {
+    title: "Warranty policy",
+    body: [
+      "Brand warranty on new products is handled by the manufacturer's service network; we help you raise the complaint and follow it up.",
+      "Shop warranty applies to refurbished devices (stated on the product page) and to all repair work.",
+      "Repair labour carries a 30-day warranty. Spare parts carry the component maker's warranty, listed on your job sheet.",
+      "Warranty is void on physical damage, liquid entry after service, or repair attempted elsewhere."
+    ]
+  },
+  returns: {
+    title: "Returns & replacement",
+    body: [
+      "Unused products in original packaging can be returned within 7 days with the bill.",
+      "Dead on arrival items are replaced within 48 hours of purchase, no restocking fee.",
+      "Cut wire and cable, opened bulbs, installed fittings and sanitised personal-use items cannot be returned.",
+      "Refunds go back to the original payment method within 3–5 working days."
+    ]
+  },
+  privacy: {
+    title: "Privacy",
+    body: [
+      "This demo site stores your cart, orders, repair bookings and theme choice in your own browser's local storage. Nothing is sent to a server.",
+      "On a live shop, name, phone and address are used only to deliver orders and update you about a repair.",
+      "We do not sell customer data. Order history is visible only to you and to the counter staff.",
+      "You can clear everything from this device using the reset option in the footer."
+    ]
+  },
+  terms: {
+    title: "Terms of service",
+    body: [
+      "Prices shown are sample demo prices and exclude installation unless stated.",
+      "Repair estimates are valid for 7 days. Devices not collected within 60 days of being marked ready may attract storage charges.",
+      "Data on a device being serviced may be lost; back up before handing it over.",
+      "Product images on this demo are illustrations, not photographs of the actual item."
+    ]
+  }
+};
+
+/* ---------- services (second top-level section) ---------- */
+const SERVICE_PAGES = [
+  {
+    slug: "repair-and-maintenance", name: "Repair & Maintenance", icon: "tool",
+    short: "Phones, fans, inverters, wiring and appliances — free diagnosis, price before work.",
+    price: "From ₹149", form: "repair", badge: "Most booked",
+    intro: "The repair counter is the reason this shop exists. Bring the device in, or ask us to pick it up; you get a written estimate on WhatsApp and work starts only after you approve it.",
+    includes: ["Free diagnosis — no fee if we cannot find the fault", "Mobile: screen, battery, charging, water damage, board level", "Home electrical: fan motor, regulator, switch, MCB, wiring point", "Inverter, battery, stabiliser, UPS and mixer/geyser repairs", "30-day labour warranty, printed on the job sheet"],
+    process: ["Book a slot or walk in — device logged with a ticket number", "Diagnosis and a written estimate sent to you", "You approve, technician repairs and tests for 24 hours", "Collect or get it delivered, with warranty slip and invoice"]
+  },
+  {
+    slug: "installation", name: "Installation & Fitting", icon: "plug",
+    short: "Fan, geyser, cooler, chimney, TV mount, doorbell — fitted properly and tested.",
+    price: "From ₹299", form: "quote",
+    intro: "Fitting is where most electrical faults begin. We mount, wire, earth and test the unit with you present, then hand over the packing and warranty card.",
+    includes: ["Ceiling fan, table fan, exhaust fan fitting", "Geyser, cooler, chimney, TV wall mount", "Switchboard, socket, regulator replacement", "Load check and earthing check after fitting"],
+    process: ["Tell us the item and the room", "We quote fitting charge and material separately", "Technician arrives in the chosen slot", "Test run with you, material bill handed over"]
+  },
+  {
+    slug: "amc", name: "Annual Maintenance (AMC)", icon: "shield",
+    short: "Two preventive visits a year, unlimited fault visits, 10% off spares.",
+    price: "From ₹1,499 / year", form: "quote",
+    intro: "For homes and small shops that would rather not think about maintenance. One yearly fee covers scheduled check-ups and unlimited labour on faults.",
+    includes: ["Two preventive visits — fans, geyser, mixer, inverter, wiring", "Unlimited fault visits, no labour charge", "10% off all spares", "Written checklist after every visit"],
+    process: ["Share the list of devices", "We survey and send a fixed yearly quote", "First visit scheduled within a week", "Reminders before each visit"]
+  },
+  {
+    slug: "inverter-battery", name: "Inverter & Battery Setup", icon: "battery",
+    short: "Load survey, right sizing, wiring, and a written backup estimate.",
+    price: "From ₹999", form: "quote",
+    intro: "Most homes buy a bigger inverter than they need. We measure your actual load, size the inverter and battery, and tell you the backup hours in writing before you pay.",
+    includes: ["Load survey — what you actually run in a power cut", "Inverter, battery and wiring sized to that load", "Old battery buy-back at weight-based value", "Backup test at handover, free health check after 3 months"],
+    process: ["Send your room count and appliances", "Free site check within 6 km", "Written quote with backup hours", "Installation, testing and handover"]
+  },
+  {
+    slug: "cctv", name: "CCTV & Security", icon: "camera",
+    short: "Camera placement plan, cabling, DVR setup and app login on your phone.",
+    price: "From ₹3,999 / 2 cameras", form: "quote",
+    intro: "A camera is only useful if it records the right angle at night. We plan placement first, then cable, mount, configure the DVR and log the app into your phone.",
+    includes: ["Placement plan before any drilling", "Cabling, DVR/NVR setup, mobile app login", "Night-view tested on site, not on paper", "1-year cable warranty, 2-year camera warranty"],
+    process: ["Share the area to be covered", "Site visit and camera count", "Fixed quote with cable and mounts", "Install, configure and walkthrough"]
+  },
+  {
+    slug: "wiring", name: "House Wiring", icon: "wire",
+    short: "New wiring or rewiring — concealed conduit, load distribution, point chart.",
+    price: "From ₹28 / sq ft", form: "quote",
+    intro: "Full wiring is a one-time job that decides how safe the house stays for twenty years. We do concealed conduit, correct MCB sizing, and hand over a point chart so future work does not guess.",
+    includes: ["Concealed conduit, ISI wire, modular plates", "Load distribution and MCB sizing", "Point chart and test report at handover", "Old wiring removal and disposal"],
+    process: ["Site measurement and point count", "Written quote per point and per sq ft", "Work in agreed phases", "Testing, point chart and invoice"]
+  },
+  {
+    slug: "bulk-supply", name: "Bulk & Builder Supply", icon: "box",
+    short: "Wires, switches, DBs, lights and fans for sites — GST invoice, staged delivery.",
+    price: "Quote in 24 hrs", form: "quote",
+    intro: "For contractors, builders and offices buying by the box. Rates are quoted per lot, delivered to site, with GST invoice and e-way bill where needed.",
+    includes: ["Bulk wires, switches, DBs, lights, fans", "GST invoice and e-way bill", "Staged delivery as the site progresses", "Credit terms for regular buyers"],
+    process: ["Send the bill of material or site drawing", "Rate quote within 24 hours", "Confirm and schedule delivery", "Delivery, invoice, and returns on unused sealed items"]
+  }
+];
+
+/* ================= VoltFix v2 — app ================= */
+const BUILD = "v7.1.0 · 5 Dec 2026";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const money = n => "₹" + Number(n).toLocaleString("en-IN");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const off = (p, m) => (m > p ? Math.round(((m - p) / m) * 100) : 0);
+const dateIn = d => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+const DB = {
+  get(k, d) { try { const v = localStorage.getItem("vfx_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("vfx_" + k, JSON.stringify(v)); } catch (e) {} },
+  clear() { Object.keys(localStorage).filter(k => k.startsWith("vfx_")).forEach(k => localStorage.removeItem(k)); }
+};
+
+/* ---------- icons (stroke 1.7, 24 grid) ---------- */
+const I = {
+  search: '<path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>',
+  cart: '<path d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h440q17 0 28.5 11.5T760-320q0 17-11.5 28.5T720-280H280q-45 0-68-39.5t-2-78.5l54-98-144-304H80q-17 0-28.5-11.5T40-840q0-17 11.5-28.5T80-880h65q11 0 21 6t15 17l27 57Zm134 280h280-280Z"/>',
+  chevron: '<path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/>',
+  arrowLeft: '<path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/>',
+  arrowRight: '<path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/>',
+  plus: '<path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/>',
+  minus: '<path d="M240-440q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h480q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H240Z"/>',
+  trash: '<path d="M280-120q-33 0-56.5-23.5T200-200v-520q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800h160q0-17 11.5-28.5T400-840h160q17 0 28.5 11.5T600-800h160q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM428.5-291.5Q440-303 440-320v-280q0-17-11.5-28.5T400-640q-17 0-28.5 11.5T360-600v280q0 17 11.5 28.5T400-280q17 0 28.5-11.5Zm160 0Q600-303 600-320v-280q0-17-11.5-28.5T560-640q-17 0-28.5 11.5T520-600v280q0 17 11.5 28.5T560-280q17 0 28.5-11.5ZM280-720v520-520Z"/>',
+  check: '<path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/>',
+  phone: '<path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm228.5-611.5Q520-743 520-760t-11.5-28.5Q497-800 480-800t-28.5 11.5Q440-777 440-760t11.5 28.5Q463-720 480-720t28.5-11.5Z"/>',
+  fan: '<path d="M424-80q-51 0-77.5-30.5T320-180q0-26 11.5-50.5T367-271q22-14 35.5-36t18.5-47l-12-6q-6-3-11-7l-92 33q-17 6-33 10t-33 4q-63 0-111.5-55T80-536q0-51 30.5-77.5T179-640q26 0 51 11.5t41 35.5q14 22 36 35.5t47 18.5l6-12q3-6 7-11l-33-92q-6-17-10-33t-4-32q0-64 55-112.5T536-880q51 0 77.5 30.5T640-781q0 26-11.5 51T593-689q-22 14-35.5 36T539-606l12 6q6 3 11 7l92-34q17-6 32.5-9.5T719-640q81 0 121 67t40 149q0 51-32 77.5T777-320q-25 0-48.5-11.5T689-367q-14-22-36-35.5T606-421l-6 12q-3 6-7 11l33 92q6 16 10 30.5t4 30.5q1 65-54 115T424-80Zm56-340q25 0 42.5-17.5T540-480q0-25-17.5-42.5T480-540q-25 0-42.5 17.5T420-480q0 25 17.5 42.5T480-420Zm-46-192q6-2 12.5-3.5T459-618q8-42 30.5-78t59.5-60q5-4 8-10t3-15q0-8-6-13.5t-18-5.5q-38 0-86 16.5T400-719q0 9 2.5 17t4.5 15l27 75ZM240-400q14 0 33-7l75-27q-2-6-3.5-12.5T342-459q-42-8-78-30.5T204-549q-4-5-10.5-8t-14.5-3q-9 0-14 6t-5 18q0 54 20.5 95t59.5 41Zm184 240q47 0 92.5-19t43.5-66q0-8-2.5-15t-4.5-13l-27-75q-6 2-12.5 3.5T501-342q-8 42-30.5 78T411-204q-5 4-8.5 10.5T400-180q1 8 6 14t18 6Zm353-240q9 0 16-5t7-19q0-38-16-86.5T719-560q-9 0-17 2t-15 4l-75 28q2 6 3.5 12.5T618-501q42 8 78 30.5t60 59.5q3 5 9 8t12 3ZM618-501ZM459-618ZM342-459Zm159 117Z"/>',
+  wire: '<path d="M200-120q-17 0-28.5-11.5T160-160v-40q-11-11-25.5-17.5T120-240v-120q0-17 11.5-28.5T160-400h40v-280q0-66 47-113t113-47q66 0 113 47t47 113v400q0 33 23.5 56.5T600-200q33 0 56.5-23.5T680-280v-280h-40q-17 0-28.5-11.5T600-600v-120q0-16 14.5-22.5T640-760v-40q0-17 11.5-28.5T680-840h80q17 0 28.5 11.5T800-800v40q11 11 25.5 17.5T840-720v120q0 17-11.5 28.5T800-560h-40v280q0 66-47 113t-113 47q-66 0-113-47t-47-113v-400q0-33-23.5-56.5T360-760q-33 0-56.5 23.5T280-680v280h40q17 0 28.5 11.5T360-360v120q0 16-14.5 22.5T320-200v40q0 17-11.5 28.5T280-120h-80Z"/>',
+  switch: '<path d="M360-480q17 0 28.5-11.5T400-520v-120q0-17-11.5-28.5T360-680q-17 0-28.5 11.5T320-640v120q0 17 11.5 28.5T360-480Zm80 240h80q17 0 28.5-11.5T560-280v-40q0-33-23.5-56.5T480-400q-33 0-56.5 23.5T400-320v40q0 17 11.5 28.5T440-240Zm160-240q17 0 28.5-11.5T640-520v-120q0-17-11.5-28.5T600-680q-17 0-28.5 11.5T560-640v120q0 17 11.5 28.5T600-480ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/>',
+  bulb: '<path d="M423.5-103.5Q400-127 400-160h160q0 33-23.5 56.5T480-80q-33 0-56.5-23.5ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T700-580q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 54 24.5 101t69.5 79Zm126 0Z"/>',
+  plug: '<path d="M331.5-651.5Q320-663 320-680v-40q0-17 11.5-28.5T360-760q17 0 28.5 11.5T400-720v40q0 17-11.5 28.5T360-640q-17 0-28.5-11.5Zm0 360Q320-303 320-320v-120q0-17 11.5-28.5T360-480q17 0 28.5 11.5T400-440v120q0 17-11.5 28.5T360-280q-17 0-28.5-11.5ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h480q33 0 56.5 23.5T800-800v640q0 33-23.5 56.5T720-80H240Zm0-80h480v-360H240v360Zm0-440h480v-200H240v200Z"/>',
+  battery: '<path d="M320-80q-17 0-28.5-11.5T280-120v-640q0-17 11.5-28.5T320-800h80v-40q0-17 11.5-28.5T440-880h80q17 0 28.5 11.5T560-840v40h80q17 0 28.5 11.5T680-760v640q0 17-11.5 28.5T640-80H320Z"/>',
+  camera: '<path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l126-126q10-10 22-5t12 19v344q0 14-12 19t-22-5L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"/>',
+  cable: '<path d="M423.5-103.5Q400-127 400-160q0-21 11-39t29-29v-92H320q-33 0-56.5-23.5T240-400v-92q-18-9-29-27t-11-41q0-33 23.5-56.5T280-640q33 0 56.5 23.5T360-560q0 23-11 40t-29 28v92h120v-320h-40q-12 0-18-11t2-21l80-107q6-8 16-8t16 8l80 107q8 10 2 21t-18 11h-40v320h120v-80h-20q-8 0-14-6t-6-14v-120q0-8 6-14t14-6h120q8 0 14 6t6 14v120q0 8-6 14t-14 6h-20v80q0 33-23.5 56.5T640-320H520v92q19 10 29.5 28t10.5 40q0 33-23.5 56.5T480-80q-33 0-56.5-23.5Z"/>',
+  tool: '<path d="M739-83.5q-7-2.5-13-8.5L522-296q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l85-85q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l204 204q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13l-85 85q-6 6-13 8.5T754-81q-8 0-15-2.5Zm15-92.5 29-29-147-147-29 29 147 147ZM189.5-83q-7.5-3-13.5-9l-84-84q-6-6-9-13.5T80-205q0-8 3-15t9-13l212-212h85l34-34-165-165h-57L80-765l113-113 121 121v57l165 165 116-116-43-43 56-56H495l-28-28 142-142 28 28v113l56-56 142 142q17 17 26 38.5t9 45.5q0 24-9 46t-26 39l-85-85-56 56-42-42-207 207v84L233-92q-6 6-13 9t-15 3q-8 0-15.5-3Zm15.5-93 170-170v-29h-29L176-205l29 29Zm0 0-29-29 15 14 14 15Zm549 0 29-29-29 29Z"/>',
+  shield: '<path d="m438-452-56-56q-12-12-28-12t-28 12q-12 12-12 28.5t12 28.5l84 85q12 12 28 12t28-12l170-170q12-12 12-28.5T636-593q-12-12-28.5-12T579-593L438-452Zm29 367q-6-1-12-3-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1q-7 0-13-1Zm13-79q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/>',
+  box: '<path d="M200-80q-33 0-56.5-23.5T120-160v-451q-18-11-29-28.5T80-680v-120q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v120q0 23-11 40.5T840-611v451q0 33-23.5 56.5T760-80H200Zm0-520v440h560v-440H200Zm-40-80h640v-120H160v120Zm240 280h160q17 0 28.5-11.5T600-440q0-17-11.5-28.5T560-480H400q-17 0-28.5 11.5T360-440q0 17 11.5 28.5T400-400Zm80 20Z"/>',
+  layers: '<path d="M161-366q-16-12-15.5-31.5T162-429q11-8 24-8t24 8l270 209 270-209q11-8 24-8t24 8q16 12 16.5 31.5T799-366L529-156q-22 17-49 17t-49-17L161-366Zm270 8L201-537q-31-24-31-63t31-63l230-179q22-17 49-17t49 17l230 179q31 24 31 63t-31 63L529-358q-22 17-49 17t-49-17Zm49-64 230-178-230-178-230 178 230 178Zm0-178Z"/>',
+  pin: '<path d="M480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm-28 74q-14-5-25-15-65-60-115-117t-83.5-110.5q-33.5-53.5-51-103T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 45-17.5 94.5t-51 103Q698-301 648-244T533-127q-11 10-25 15t-28 5q-14 0-28-5Zm28-448Zm56.5 56.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5Z"/>',
+  clock: '<path d="M520-496v-144q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640v159q0 8 3 15.5t9 13.5l132 132q11 11 28 11t28-11q11-11 11-28t-11-28L520-496ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"/>',
+  mail: '<path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"/>',
+  wallet: '<path d="M200-200v-560 560Zm0 80q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v100h-80v-100H200v560h560v-100h80v100q0 33-23.5 56.5T760-120H200Zm320-160q-33 0-56.5-23.5T440-360v-240q0-33 23.5-56.5T520-680h280q33 0 56.5 23.5T880-600v240q0 33-23.5 56.5T800-280H520Zm280-80v-240H520v240h280Zm-117.5-77.5Q700-455 700-480t-17.5-42.5Q665-540 640-540t-42.5 17.5Q580-505 580-480t17.5 42.5Q615-420 640-420t42.5-17.5Z"/>',
+  clip: '<path d="M240-80q-50 0-85-35t-35-85v-80q0-17 11.5-28.5T160-320h80v-536q0-7 6-9.5t11 2.5l29 29q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l29-29q5-5 11-2.5t6 9.5v656q0 50-35 85t-85 35H240Zm480-80q17 0 28.5-11.5T760-200v-560H320v440h320q17 0 28.5 11.5T680-280v80q0 17 11.5 28.5T720-160ZM400-680h160q17 0 28.5 11.5T600-640q0 17-11.5 28.5T560-600H400q-17 0-28.5-11.5T360-640q0-17 11.5-28.5T400-680Zm0 120h160q17 0 28.5 11.5T600-520q0 17-11.5 28.5T560-480H400q-17 0-28.5-11.5T360-520q0-17 11.5-28.5T400-560Zm280-40q-17 0-28.5-11.5T640-640q0-17 11.5-28.5T680-680q17 0 28.5 11.5T720-640q0 17-11.5 28.5T680-600Zm0 120q-17 0-28.5-11.5T640-520q0-17 11.5-28.5T680-560q17 0 28.5 11.5T720-520q0 17-11.5 28.5T680-480ZM240-160h360v-80H200v40q0 17 11.5 28.5T240-160Zm-40 0v-80 80Z"/>',
+  alert: '<path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Zm4-172q25 0 43.5 16t18.5 40q0 22-13.5 39T502-525q-23 20-40.5 44T444-427q0 14 10.5 23.5T479-394q15 0 25.5-10t13.5-25q4-21 18-37.5t30-31.5q23-22 39.5-48t16.5-58q0-51-41.5-83.5T484-720q-38 0-72.5 16T359-655q-7 12-4.5 25.5T368-609q14 8 29 5t25-17q11-15 27.5-23t34.5-8Z"/>',
+  package: '<path d="M155-195q-35-35-35-85H80q-17 0-28.5-11.5T40-320v-400q0-33 23.5-56.5T120-800h480q33 0 56.5 23.5T680-720v80h80q19 0 36 8.5t28 23.5l88 117q4 5 6 11t2 13v147q0 17-11.5 28.5T880-280h-40q0 50-35 85t-85 35q-50 0-85-35t-35-85H360q0 50-35 85t-85 35q-50 0-85-35Zm113.5-56.5Q280-263 280-280t-11.5-28.5Q257-320 240-320t-28.5 11.5Q200-297 200-280t11.5 28.5Q223-240 240-240t28.5-11.5ZM120-360h32q17-18 39-29t49-11q27 0 49 11t39 29h272v-360H120v360Zm628.5 108.5Q760-263 760-280t-11.5-28.5Q737-320 720-320t-28.5 11.5Q680-297 680-280t11.5 28.5Q703-240 720-240t28.5-11.5ZM680-440h170l-90-120h-80v120ZM360-540Z"/>',
+  user: '<path d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Zm80 0h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"/>',
+  sun: '<path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/>',
+  moon: '<path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/>',
+  home: '<path d="M240-200h120v-200q0-17 11.5-28.5T400-440h160q17 0 28.5 11.5T600-400v200h120v-360L480-740 240-560v360Zm-80 0v-360q0-19 8.5-36t23.5-28l240-180q21-16 48-16t48 16l240 180q15 11 23.5 28t8.5 36v360q0 33-23.5 56.5T720-120H560q-17 0-28.5-11.5T520-160v-200h-80v200q0 17-11.5 28.5T400-120H240q-33 0-56.5-23.5T160-200Zm320-270Z"/>',
+  menu: '<path d="M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z"/>',
+  close: '<path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/>'
+};
+const ico = (n, cls = "") => `<svg${cls ? ` class="${cls}"` : ""} viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${I[n] || ""}</svg>`;
+const catIcon = (id, cls) => {
+  const c = CATEGORIES.find(x => x.id === id);
+  return ico(c ? c.icon : "box", cls);
+};
+
+/* ---------- state ---------- */
+const S = {
+  cart: DB.get("cart", []),
+  orders: DB.get("orders", []),
+  bookings: DB.get("bookings", []),
+  enquiries: DB.get("enquiries", []),
+  theme: DB.get("theme", (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light")
+};
+
+(function seed() {
+  if (DB.get("seeded2", false)) return;
+  S.bookings.push({
+    id: "VFX-R-1001", created: new Date(Date.now() - 864e5 * 2).toISOString(),
+    name: "Demo Customer", phone: "9876543210", deviceType: "Mobile", brand: "Redmi",
+    model: "Note 12", issueId: "r-screen", issueName: "Screen / display replacement",
+    desc: "Screen cracked after a fall.", mode: "drop", date: "", slot: "Morning (10am – 1pm)",
+    address: "", estimate: { from: 899, to: 6499 }, status: 3, demo: true
+  });
+  DB.set("bookings", S.bookings);
+  DB.set("seeded2", true);
+})();
+
+/* ---------- cart ---------- */
+const findP = id => PRODUCTS.find(p => p.id === id);
+const cartCount = () => S.cart.reduce((a, i) => a + i.qty, 0);
+const cartSub = () => S.cart.reduce((a, i) => { const p = findP(i.id); return a + (p ? p.price * i.qty : 0); }, 0);
+const cartMrp = () => S.cart.reduce((a, i) => { const p = findP(i.id); return a + (p ? p.mrp * i.qty : 0); }, 0);
+const delivery = () => { const s = cartSub(); return s === 0 || s >= 999 ? 0 : 49; };
+
+function addToCart(id, qty = 1) {
+  const p = findP(id); if (!p) return;
+  if (p.stock === 0) { toast("Out of stock — ask at the counter"); return; }
+  const line = S.cart.find(i => i.id === id);
+  if (line) line.qty = Math.min(line.qty + qty, 10); else S.cart.push({ id, qty });
+  DB.set("cart", S.cart); refreshCart(); toast("Added to cart");
+}
+function setQty(id, d) {
+  const line = S.cart.find(i => i.id === id); if (!line) return;
+  line.qty += d;
+  if (line.qty <= 0) S.cart = S.cart.filter(i => i.id !== id);
+  DB.set("cart", S.cart); refreshCart();
+  if (location.hash.includes("checkout")) paint();
+}
+function removeLine(id) {
+  S.cart = S.cart.filter(i => i.id !== id);
+  DB.set("cart", S.cart); refreshCart();
+  if (location.hash.includes("checkout")) paint();
+}
+
+/* ---------- ui helpers ---------- */
+let toastEl = null, toastMsg = "", toastCount = 0, toastOut = null, toastGone = null;
+function toast(msg) {
+  const box = $("#toasts"); if (!box) return;
+  clearTimeout(toastOut); clearTimeout(toastGone);
+
+  if (toastEl && toastMsg === msg) {
+    /* same message phir se: naya toast nahi, wahi update — isliye stack/jump nahi */
+    toastCount++;
+    var c = toastEl.querySelector(".toast-count");
+    c.textContent = toastCount;
+    c.classList.add("show");
+    c.classList.remove("bump");
+    void c.offsetWidth;              /* animation restart */
+    c.classList.add("bump");
+  } else {
+    if (toastEl) toastEl.remove();
+    toastMsg = msg; toastCount = 1;
+    toastEl = document.createElement("div");
+    toastEl.className = "toast";
+    toastEl.innerHTML = ico("check") + "<span>" + esc(msg) + "</span>" + '<b class="toast-count">1</b>';
+    box.appendChild(toastEl);
+  }
+  toastEl.style.opacity = "";
+  toastEl.style.transform = "";
+  toastEl.style.transition = "";
+
+  toastOut = setTimeout(() => {
+    if (!toastEl) return;
+    toastEl.style.transition = "opacity .18s ease, transform .18s ease";
+    toastEl.style.opacity = "0";
+    toastEl.style.transform = "translateY(-6px)";
+  }, 2200);
+  toastGone = setTimeout(() => { if (toastEl) { toastEl.remove(); toastEl = null; } }, 2450);
+}
+function lockBody(on) {
+  document.body.classList.toggle("lock", on);
+  document.documentElement.classList.toggle("lock", on);
+}
+function openMenu() {
+  $("#menu").classList.add("on");
+  $("#overlay").classList.add("on");
+  lockBody(true);
+}
+function openLocation() {
+  const cur = DB.get("area", "Pune 411001");
+  openModal("Delivery location", `
+    <p class="small muted" style="margin-bottom:12px">Orders are delivered inside the city. Set your area so we can show the right delivery time.</p>
+    <div class="field"><label for="locInput">Area / PIN code</label>
+      <input class="input" id="locInput" value="${esc(cur)}" placeholder="Kothrud 411038"></div>
+    <div class="chips" style="margin-bottom:12px">
+      ${["Pune 411001", "Kothrud 411038", "Hadapsar 411028", "Camp 411001"].map(a => `<button class="chip" data-loc="${a}">${a}</button>`).join("")}
+    </div>
+    <button class="btn btn-primary btn-block" id="locSave">Save location</button>`);
+  $("#modalBody").addEventListener("click", e => {
+    const chip = e.target.closest("[data-loc]");
+    if (chip) $("#locInput").value = chip.dataset.loc;
+  });
+  $("#locSave").addEventListener("click", () => {
+    const v = ($("#locInput").value || "").trim() || "Pune 411001";
+    DB.set("area", v);
+    const el = $("#locText"); if (el) el.textContent = v;
+    closeAll();
+    toast("Location set to " + v);
+  });
+}
+
+function openDrawer() {
+  $("#drawer").classList.add("on");
+  $("#overlay").classList.add("on");
+  lockBody(true);
+}
+function closeAll() {
+  $("#drawer").classList.remove("on");
+  $("#menu").classList.remove("on");
+  $("#overlay").classList.remove("on");
+  $("#modal").classList.remove("on");
+  hideSug();
+  lockBody(false);
+}
+function openModal(title, bodyHtml) {
+  $("#modalTitle").textContent = title;
+  $("#modalBody").innerHTML = bodyHtml;
+  $("#modal").classList.add("on");
+  $("#overlay").classList.add("on");
+  lockBody(true);
+}
+function refreshCart() {
+  const n = cartCount();
+  const badge = $("#cartCount");
+  if (badge) { badge.textContent = n; badge.style.display = n ? "grid" : "none"; }
+  const body = $("#drawerBody"), foot = $("#drawerFoot");
+  if (!body) return;
+  if (!S.cart.length) {
+    body.innerHTML = `<div class="empty">${ico("cart")}<p style="font-weight:600;color:var(--ink)">Cart is empty</p><p class="small mt-6">Add a product from the shop.</p><a class="btn btn-ghost btn-sm mt-16" href="#/" data-act="close">Browse products</a></div>`;
+    foot.innerHTML = "";
+    return;
+  }
+  body.innerHTML = S.cart.map(i => {
+    const p = findP(i.id); if (!p) return "";
+    return `<div class="citem">
+      <a class="cthumb" href="#/p/${p.id}" data-act="close" aria-label="${esc(p.name)}">${catIcon(p.cat)}</a>
+      <div class="cmain">
+        <a class="cname" href="#/p/${p.id}" data-act="close">${esc(p.name)}</a>
+        <div class="tiny dim" style="margin-top:2px">${money(p.price)} each</div>
+        <div class="cline">
+          <div class="qty-sm">
+            <button data-act="qty" data-id="${p.id}" data-d="-1" aria-label="Decrease">${ico("minus")}</button>
+            <span>${i.qty}</span>
+            <button data-act="qty" data-id="${p.id}" data-d="1" aria-label="Increase">${ico("plus")}</button>
+          </div>
+          <div class="row gap-8">
+            <b class="small">${money(p.price * i.qty)}</b>
+            <button class="iconbtn-sm" data-act="rm" data-id="${p.id}" aria-label="Remove">${ico("trash")}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  const sub = cartSub(), dl = delivery(), save = cartMrp() - sub;
+  foot.innerHTML = `
+    <div class="totrow"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <div class="totrow"><span>Delivery</span><span>${dl ? money(dl) : "Free"}</span></div>
+    ${save > 0 ? `<div class="totrow" style="color:var(--ok)"><span>You save</span><span>${money(save)}</span></div>` : ""}
+    <div class="totrow grand"><span>Total</span><span>${money(sub + dl)}</span></div>
+    <a class="btn btn-primary btn-block mt-16" href="#/checkout" data-act="close">Checkout</a>`;
+}
+
+/* ---------- product card ---------- */
+function productCard(p) {
+  const o = off(p.price, p.mrp), out = p.stock === 0;
+  return `<article class="pcard">
+    <a href="#/p/${p.id}" class="pmedia" aria-label="${esc(p.name)}">
+      ${catIcon(p.cat, "art")}
+      <span class="tagline">${esc(p.brand)}</span>
+    </a>
+    <div class="pbody">
+      <h3 class="pname"><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
+      <div class="pmeta">${out ? "Out of stock" : "In stock"} · ${p.rating} rating</div>
+      <div class="prow">
+        <span class="price">${money(p.price)}</span>
+        <span class="mrp">${money(p.mrp)}</span>
+        ${o ? `<span class="off">${o}% off</span>` : ""}
+      </div>
+      <div class="padd">
+        <button class="btn btn-primary btn-sm btn-block" data-act="add" data-id="${p.id}" ${out ? "disabled" : ""}>${out ? "Out of stock" : "Add to cart"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- views ---------- */
+const crumb = list => `<div class="wrap"><div class="crumb">${list.map((it, i) =>
+  i === list.length - 1 ? `<span>${esc(it[0])}</span>` : `<a href="${it[1]}">${esc(it[0])}</a>${ico("chevron")}`
+).join("")}</div></div>`;
+
+function viewHome() {
+  const best = PRODUCTS.filter(p => p.badge === "Bestseller").slice(0, 4)
+    .concat(PRODUCTS.filter(p => p.badge !== "Bestseller" && p.stock > 0).slice(0, 4));
+  return `
+  ${shopTabs("all")}
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Electronics · Electrical</span>
+      <h1 class="mt-10">Everything electrical,<br>under one roof.</h1>
+      <p class="lead mt-16">Mobiles, fans, wiring, switches, lighting, inverters and appliances — ${PRODUCTS.length} products across nine categories, priced at the counter.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="between" style="margin-bottom:22px">
+        <h2>Popular right now</h2>
+        <a class="link small" href="#/c/all">All products ${ico("arrowRight")}</a>
+      </div>
+      <div class="pgrid">${best.map(productCard).join("")}</div>
+    </div>
+  </section>
+
+  <section class="sec-sm">
+    <div class="wrap">
+      <a class="svc" href="#/services" style="align-items:center">
+        <span class="si">${ico("tool")}</span>
+        <span style="flex:1"><h3>Need a repair or an installation?</h3><p>Our service desk handles repairs, fitting, AMC and wiring — separate from the shop.</p></span>
+        ${ico("chevron", "arrow")}
+      </a>
+    </div>
+  </section>`;
+}
+
+function viewCategory(catId, q) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  let list = PRODUCTS.filter(p => (catId === "all" || p.cat === catId));
+  if (q) {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    list = PRODUCTS.filter(p => {
+      const hay = (p.name + " " + p.brand + " " + p.cat + " " + Object.values(p.specs).join(" ")).toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+  }
+  list = list.slice().sort((a, b) => b.rating * b.reviews - a.rating * a.reviews);
+  const brands = Array.from(new Set(PRODUCTS.filter(p => catId === "all" || p.cat === catId).map(p => p.brand))).sort();
+  const title = q ? `Results for “${esc(q)}”` : cat ? cat.name : "All products";
+
+  return `
+  ${shopTabs(catId)}
+  ${crumb([["Home", "#/"], [title, "#/c/" + catId]])}
+  <div class="wrap">
+    <div style="padding:14px 0 0">
+      <h1>${title}</h1>
+      <p class="muted small mt-6">${list.length} product${list.length === 1 ? "" : "s"}${cat ? " in this category" : ""}</p>
+    </div>
+    ${list.length ? `<div class="pgrid">${list.map(productCard).join("")}</div>`
+      : `<div class="empty">${ico("search")}<p style="font-weight:600;color:var(--ink)">Nothing matches</p><p class="small">Try another word or another category.</p><a class="btn btn-ghost btn-sm mt-16" href="#/c/all">All products</a></div>`}
+    <div style="height:48px"></div>
+  </div>`;
+}
+
+function viewProduct(id) {
+  const p = findP(id);
+  if (!p) return `<div class="wrap sec center"><h2>Product not found</h2><p class="muted mt-10">It may have been removed.</p><a class="btn btn-primary mt-24" href="#/c/all">Back to products</a></div>`;
+  const cat = CATEGORIES.find(c => c.id === p.cat);
+  const o = off(p.price, p.mrp);
+  const similar = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  return `
+  ${crumb([["Home", "#/"], [cat.name, "#/c/" + p.cat], [p.name, "#/p/" + p.id]])}
+  <div class="wrap">
+    <div class="pd">
+      <div>
+        <div class="pd-media">${catIcon(p.cat, "art")}<span class="brandline">${esc(p.brand)}</span></div>
+        <p class="tiny dim mt-10">Product image is an illustration in this demo catalogue.</p>
+      </div>
+      <div>
+        <div class="row gap-8 wrapf">
+          <span class="tag">${esc(p.brand)}</span>
+          ${p.stock === 0 ? `<span class="tag warn">Out of stock</span>` : `<span class="tag ok"><span class="dot"></span>${p.stock} in stock</span>`}
+        </div>
+        <h1 style="font-size:clamp(22px,3.4vw,28px);margin-top:10px">${esc(p.name)}</h1>
+        <div class="pd-price">
+          <b>${money(p.price)}</b>
+          <span class="mrp" style="font-size:14px">${money(p.mrp)}</span>
+          ${o ? `<span class="tag ok">${o}% off</span>` : ""}
+        </div>
+        <p class="small dim mt-6">Inclusive of taxes · ${esc(p.warranty)}</p>
+        <div class="buyrow">
+          <div class="qty">
+            <button data-act="pq" data-d="-1" aria-label="Decrease">${ico("minus")}</button>
+            <span id="pq">1</span>
+            <button data-act="pq" data-d="1" aria-label="Increase">${ico("plus")}</button>
+          </div>
+          <button class="btn btn-primary" style="flex:1" data-act="add-qty" data-id="${p.id}" ${p.stock === 0 ? "disabled" : ""}>${ico("cart")} Add to cart</button>
+        </div>
+        <button class="btn btn-ghost btn-block mt-10" data-act="buy" data-id="${p.id}" ${p.stock === 0 ? "disabled" : ""}>Buy now</button>
+        <div class="hr"></div>
+        <table class="spec-table">
+          ${Object.keys(p.specs).map(k => `<tr><td>${esc(k)}</td><td>${esc(p.specs[k])}</td></tr>`).join("")}
+          <tr><td>Warranty</td><td>${esc(p.warranty)}</td></tr>
+          <tr><td>Delivery</td><td>Free above ₹999 within 6 km</td></tr>
+          <tr><td>Returns</td><td>7 days, unused and sealed</td></tr>
+        </table>
+        <a class="back mt-24" href="#/c/${p.cat}">${ico("arrowLeft")} Back to ${esc(cat.name)}</a>
+      </div>
+    </div>
+    ${similar.length ? `
+    <div class="sec">
+      <div class="between" style="margin-bottom:20px"><h2>More in ${esc(cat.name)}</h2><a class="link small" href="#/c/${p.cat}">See all ${ico("arrowRight")}</a></div>
+      <div class="pgrid">${similar.map(productCard).join("")}</div>
+    </div>` : `<div style="height:40px"></div>`}
+  </div>`;
+}
+
+function viewServices() {
+  return `
+  ${serviceTabs("all")}
+  ${crumb([["Home", "#/"], ["Services", "#/services"]])}
+  <div class="wrap">
+    <div style="padding:16px 0 8px">
+      <span class="eyebrow">Service desk</span>
+      <h1 class="mt-10">Repair, install, maintain.</h1>
+      <p class="lead mt-16">Everything here is a job we do, not a product we sell. Pick one to see the scope, the price range and to book a slot.</p>
+    </div>
+    <div class="svcgrid mt-24">
+      ${SERVICE_PAGES.map(s => `
+        <a class="svc" href="#/s/${s.slug}">
+          <span class="si">${ico(s.icon)}</span>
+          <span style="flex:1">
+            <h3>${esc(s.name)}</h3>
+            <p>${esc(s.short)}</p>
+            <span class="price-tag">${esc(s.price)}</span>
+          </span>
+          ${ico("chevron", "arrow")}
+        </a>`).join("")}
+    </div>
+
+    <div class="two mt-32" style="padding-bottom:56px">
+      <div class="panel">
+        <div class="panel-head"><h3>How a job runs</h3></div>
+        <div class="panel-body">
+          <div class="steps">
+            ${[["Enquiry", "Pick a service or send the details in the form."],
+               ["Scope check", "Free visit within 6 km, or photos on WhatsApp."],
+               ["Written quote", "Parts, labour and timeline — before any work."],
+               ["Job and handover", "Tested with you, invoice and warranty slip issued."]]
+              .map((s, i) => `<div class="step"><span class="n">${i + 1}</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="stack gap-10">
+        <a class="svc" href="#/track" style="align-items:center">
+          <span class="si">${ico("clip")}</span>
+          <span style="flex:1"><h3>Track a repair</h3><p>Enter the ticket number from your job slip.</p></span>
+          ${ico("chevron", "arrow")}
+        </a>
+        <a class="svc" href="#/contact" style="align-items:center">
+          <span class="si">${ico("phone")}</span>
+          <span style="flex:1"><h3>Call the desk</h3><p>${esc(STORE.phone)} · Mon–Sat 10am–9pm</p></span>
+          ${ico("chevron", "arrow")}
+        </a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewService(slug) {
+  const s = SERVICE_PAGES.find(x => x.slug === slug);
+  if (!s) return `<div class="wrap sec center"><h2>Service not found</h2><a class="btn btn-primary mt-24" href="#/services">All services</a></div>`;
+  const isRepair = s.form === "repair";
+  return `
+  ${serviceTabs(s.slug)}
+  ${crumb([["Home", "#/"], ["Services", "#/services"], [s.name, "#/s/" + s.slug]])}
+  <div class="wrap">
+    <div style="padding:16px 0 0">
+      <div class="row gap-10"><span class="iconchip">${ico(s.icon)}</span>
+      <span class="tag acc">${esc(s.price)}</span>${s.badge ? `<span class="tag ok">${esc(s.badge)}</span>` : ""}</div>
+      <h1 class="mt-16">${esc(s.name)}</h1>
+      <p class="lead mt-10">${esc(s.intro)}</p>
+    </div>
+
+    <div class="two mt-24" style="padding-bottom:56px">
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h3>What is included</h3></div>
+          <div class="panel-body">
+            <ul class="stack gap-10">
+              ${s.includes.map(t => `<li class="row gap-10" style="align-items:flex-start"><span style="color:var(--ok);margin-top:2px">${ico("check")}</span><span class="small">${esc(t)}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel mt-16">
+          <div class="panel-head"><h3>How it works</h3></div>
+          <div class="panel-body">
+            <div class="steps">
+              ${s.process.map((t, i) => `<div class="step"><span class="n">${i + 1}</span><span class="small">${esc(t)}</span></div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        ${isRepair ? `
+        <div class="panel mt-16">
+          <div class="panel-head"><h3>Rate card</h3><span class="tag">${REPAIR_ISSUES.length} repairs</span></div>
+          <div class="panel-body" style="padding:0">
+            <table class="spec-table" style="padding:0 18px">
+              ${REPAIR_ISSUES.map(r => `<tr><td>${esc(r.name)}<div class="tiny dim">${esc(r.time)}</div></td><td style="text-align:right;font-weight:600">${money(r.from)}+</td></tr>`).join("")}
+            </table>
+            <div style="padding:14px 18px"><a class="link small" href="#/track">Already booked? Track your repair ${ico("arrowRight")}</a></div>
+          </div>
+        </div>` : ""}
+      </div>
+
+      <div class="sticky">
+        <div class="panel">
+          <div class="panel-head"><h3>${isRepair ? "Book a repair" : "Request a quote"}</h3><span class="tag ok">Free</span></div>
+          <div class="panel-body">
+            ${isRepair ? repairForm() : quoteForm(s.slug, s.name)}
+          </div>
+        </div>
+        <div class="notice mt-16">${ico("clock")}<div><b>Response time.</b> ${isRepair ? "Most tickets are diagnosed the same day if the part is in stock." : "Quotes are sent within 24 working hours."}</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function repairForm() {
+  const groups = Array.from(new Set(REPAIR_ISSUES.map(r => r.group)));
+  return `<form id="repairForm" novalidate>
+    <div class="field"><label for="rDevice">Device type <span class="req">*</span></label>
+      <select class="input" id="rDevice" name="deviceType">
+        ${["Mobile", "Fan", "Electrical", "Power", "Appliance", "Security"].map(d => `<option>${d}</option>`).join("")}
+      </select>
+    </div>
+    <div class="field"><label for="rIssue">Fault <span class="req">*</span></label>
+      <select class="input" id="rIssue" name="issue">
+        <option value="">Select the closest match</option>
+        ${groups.map(g => `<optgroup label="${g}">${REPAIR_ISSUES.filter(r => r.group === g).map(r =>
+          `<option value="${r.id}" data-from="${r.from}" data-to="${r.to}" data-time="${esc(r.time)}">${esc(r.name)} · from ${money(r.from)}</option>`).join("")}</optgroup>`).join("")}
+      </select>
+    </div>
+    <div id="estBox" class="notice ok hide mt-6" style="margin-bottom:14px"><div><b id="estRange">—</b><div class="small muted">Final price after free diagnosis.</div></div></div>
+    <div class="field"><label for="rBrand">Brand / model</label><input class="input" id="rBrand" name="brand" placeholder="Redmi Note 12, Havells 1200mm"></div>
+    <div class="field"><label for="rDesc">What happened?</label><textarea class="textarea" id="rDesc" name="desc" placeholder="When it started, what it does now."></textarea></div>
+    <div class="field"><label>Handover</label>
+      <div class="seg">
+        <label class="on"><input type="radio" name="mode" value="drop" checked><b>Drop at shop</b><span>Walk in</span></label>
+        <label><input type="radio" name="mode" value="home"><b>Pickup</b><span>Within 6 km</span></label>
+      </div>
+    </div>
+    <div class="field hide" id="addrField"><label for="rAddr">Pickup address</label><input class="input" id="rAddr" name="address" placeholder="Flat, street, landmark"></div>
+    <div class="form-grid">
+      <div class="field"><label for="rDate">Preferred date</label><input class="input" type="date" id="rDate" name="date"></div>
+      <div class="field"><label for="rSlot">Slot</label>
+        <select class="input" id="rSlot" name="slot"><option>Morning (10am – 1pm)</option><option>Afternoon (1pm – 5pm)</option><option>Evening (5pm – 9pm)</option></select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="rName">Name <span class="req">*</span></label><input class="input" id="rName" name="name" autocomplete="name"></div>
+      <div class="field"><label for="rPhone">Mobile <span class="req">*</span></label><input class="input" id="rPhone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+    </div>
+    <label class="checkline"><input type="checkbox" name="consent"> I understand data on the device may be lost, and that parts are chargeable after approval.</label>
+    <button class="btn btn-primary btn-block" type="submit">Create ticket</button>
+  </form>`;
+}
+
+function quoteForm(slug, name) {
+  return `<form id="quoteForm" data-svc="${esc(slug)}" novalidate>
+    <p class="small muted" style="margin-bottom:14px">Tell us the job — we reply with a fixed quote.</p>
+    <div class="field"><label for="qName">Name <span class="req">*</span></label><input class="input" id="qName" name="name" autocomplete="name"></div>
+    <div class="field"><label for="qPhone">Mobile <span class="req">*</span></label><input class="input" id="qPhone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+    <div class="field"><label for="qArea">Area / landmark</label><input class="input" id="qArea" name="area" placeholder="Kothrud, near bus stop"></div>
+    <div class="field"><label for="qMsg">Job details</label><textarea class="textarea" id="qMsg" name="message" placeholder="Rooms, points, device count, brand…"></textarea></div>
+    <button class="btn btn-primary btn-block" type="submit">Send request</button>
+    <p class="tiny dim center mt-10">Saved on this device in the demo. A live shop sends it to the counter.</p>
+  </form>`;
+}
+
+function viewTrack(params) {
+  const id = (params.get("id") || "").toUpperCase().trim();
+  let result = "";
+  if (id) {
+    const b = S.bookings.find(x => x.id.toUpperCase() === id);
+    if (!b) {
+      result = `<div class="notice warn mt-16">${ico("alert")}<div><b>No ticket ${esc(id)}.</b> Check the number on your job slip.</div></div>`;
+    } else {
+      const st = b.status || 0;
+      result = `<div class="panel mt-16">
+        <div class="panel-head"><div><h3>${esc(b.id)}</h3><span class="small dim">${esc(b.deviceType)} · ${esc(b.brand || "")} · ${dateIn(b.created)}</span></div>
+        <span class="tag ${st >= 5 ? "ok" : "acc"}">${REPAIR_STATUSES[Math.min(st, 5)].label}</span></div>
+        <div class="panel-body">
+          <div class="timeline">
+            ${REPAIR_STATUSES.map((s, i) => `<div class="tl ${i < st ? "done" : i === st ? "now" : ""}">
+              <span class="tldot">${i < st ? ico("check") : i === st ? ico("clock") : ""}</span>
+              <span><b>${s.label}</b><span>${s.note}</span></span></div>`).join("")}
+          </div>
+          <div class="hr"></div>
+          <table class="spec-table">
+            <tr><td>Fault</td><td>${esc(b.issueName || "—")}</td></tr>
+            <tr><td>Estimate</td><td>${money(b.estimate.from)} – ${money(b.estimate.to)}</td></tr>
+            <tr><td>Handover</td><td>${b.mode === "home" ? "Pickup" : "Drop at shop"}</td></tr>
+            <tr><td>Contact</td><td>${esc(b.name)} · ${esc(b.phone)}</td></tr>
+          </table>
+          ${b.demo ? `<p class="tiny dim mt-10">Demo ticket, created to show the tracker.</p>` : ""}
+        </div>
+      </div>`;
+    }
+  }
+  return `
+  ${crumb([["Home", "#/"], ["Services", "#/services"], ["Track", "#/track"]])}
+  <div class="wrap">
+    <div style="padding:16px 0 0;max-width:560px">
+      <h1>Track a repair</h1>
+      <p class="lead mt-10">Enter the ticket number from your job slip.</p>
+      <form id="trackForm" class="mt-24">
+        <div class="field"><label for="tId">Ticket number</label><input class="input mono" id="tId" name="ticket" placeholder="VFX-R-1001" value="${esc(id)}"></div>
+        <button class="btn btn-primary btn-block" type="submit">${ico("search")} Check status</button>
+        <p class="tiny dim center mt-10">Demo ticket: <b class="mono">VFX-R-1001</b></p>
+      </form>
+      ${result}
+    </div>
+    <div style="height:56px"></div>
+  </div>`;
+}
+
+function viewCheckout() {
+  if (!S.cart.length) {
+    return `<div class="wrap sec center"><div class="empty">${ico("cart")}<h2 style="color:var(--ink)">Your cart is empty</h2><p class="mt-10">Add a product first.</p><a class="btn btn-primary mt-24" href="#/">Browse products</a></div></div>`;
+  }
+  const sub = cartSub(), dl = delivery();
+  return `
+  ${crumb([["Home", "#/"], ["Checkout", "#/checkout"]])}
+  <div class="wrap">
+    <div class="two" style="padding:16px 0 56px">
+      <div>
+        <h1>Checkout</h1>
+        <p class="small muted mt-6">Demo checkout — no payment is taken; the order is saved on this device.</p>
+        <form id="checkoutForm" class="mt-24" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="oName">Name <span class="req">*</span></label><input class="input" id="oName" name="name" autocomplete="name"></div>
+            <div class="field"><label for="oPhone">Mobile <span class="req">*</span></label><input class="input" id="oPhone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+            <div class="field full"><label for="oAddr">Address <span class="req">*</span></label><input class="input" id="oAddr" name="address" autocomplete="street-address"></div>
+            <div class="field"><label for="oCity">City <span class="req">*</span></label><input class="input" id="oCity" name="city" value="Pune"></div>
+            <div class="field"><label for="oPin">PIN <span class="req">*</span></label><input class="input" id="oPin" name="pincode" inputmode="numeric" maxlength="6"></div>
+            <div class="field full"><label for="oNotes">Notes (GSTIN, landmark)</label><input class="input" id="oNotes" name="notes"></div>
+          </div>
+          <div class="field"><label>Payment</label>
+            <div class="seg">
+              <label class="on"><input type="radio" name="pay" value="cod" checked><b>Cash on delivery</b><span>Pay the delivery staff</span></label>
+              <label><input type="radio" name="pay" value="upi"><b>UPI</b><span>Scan at the door</span></label>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Place order · ${money(sub + dl)}</button>
+        </form>
+      </div>
+      <div class="sticky">
+        <div class="panel">
+          <div class="panel-head"><h3>Summary</h3><span class="tag">${cartCount()} item${cartCount() === 1 ? "" : "s"}</span></div>
+          <div class="panel-body">
+            ${S.cart.map(i => { const p = findP(i.id); return p ? `<div class="ordline" style="padding:4px 0"><span>${esc(p.name)} <span class="dim">× ${i.qty}</span></span><b>${money(p.price * i.qty)}</b></div>` : ""; }).join("")}
+            <div class="hr"></div>
+            <div class="totrow"><span>Subtotal</span><span>${money(sub)}</span></div>
+            <div class="totrow"><span>Delivery</span><span>${dl ? money(dl) : "Free"}</span></div>
+            <div class="totrow grand"><span>Total</span><span>${money(sub + dl)}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewCartPage() {
+  if (!S.cart.length) {
+    return `${crumb([["Home", "#/"], ["Cart", "#/cart"]])}
+    <div class="wrap"><div class="empty" style="padding:56px 12px">${ico("cart")}
+      <h2 style="color:var(--ink)">Cart is empty</h2>
+      <p class="small mt-6">Add a product from the shop.</p>
+      <a class="btn btn-primary mt-16" href="#/c/all">Browse products</a>
+    </div></div>`;
+  }
+  const sub = cartSub(), dl = delivery(), save = cartMrp() - sub;
+  return `${crumb([["Home", "#/"], ["Cart", "#/cart"]])}
+  <div class="wrap">
+    <div style="padding:14px 0 0"><h1>Cart</h1><p class="muted small mt-6">${cartCount()} item${cartCount() === 1 ? "" : "s"} · free delivery above ₹999</p></div>
+    <div class="stack gap-10 mt-16" style="padding-bottom:12px">
+      ${S.cart.map(i => { const p = findP(i.id); if (!p) return ""; return `
+        <div class="card" style="padding:12px">
+          <div class="row gap-12">
+            <span class="cthumb" style="width:56px;height:56px;border-radius:10px;background:var(--bg-soft);display:grid;place-items:center;flex:0 0 auto">${catIcon(p.cat)}</span>
+            <span style="flex:1;min-width:0">
+              <b class="small" style="display:block;line-height:1.3">${esc(p.name)}</b>
+              <span class="tiny dim">${money(p.price)} each</span>
+              <div class="row between mt-6">
+                <span class="qty-sm">
+                  <button data-act="qty" data-id="${p.id}" data-d="-1" aria-label="Decrease">${ico("minus")}</button>
+                  <span>${i.qty}</span>
+                  <button data-act="qty" data-id="${p.id}" data-d="1" aria-label="Increase">${ico("plus")}</button>
+                </span>
+                <b class="small">${money(p.price * i.qty)}</b>
+              </div>
+            </span>
+            <button class="iconbtn-sm" data-act="rm" data-id="${p.id}" aria-label="Remove">${ico("trash")}</button>
+          </div>
+        </div>`; }).join("")}
+    </div>
+    <div class="panel" style="padding:16px">
+      <div class="totrow"><span>Subtotal</span><span>${money(sub)}</span></div>
+      <div class="totrow"><span>Delivery</span><span>${dl ? money(dl) : "Free"}</span></div>
+      ${save > 0 ? `<div class="totrow" style="color:var(--ok)"><span>You save</span><span>${money(save)}</span></div>` : ""}
+      <div class="totrow grand"><span>Total</span><span>${money(sub + dl)}</span></div>
+      <a class="btn btn-primary btn-block mt-16" href="#/checkout">Checkout · ${money(sub + dl)}</a>
+      <a class="btn btn-ghost btn-block mt-8" href="#/c/all">Add more products</a>
+    </div>
+    <div style="height:24px"></div>
+  </div>`;
+}
+
+function viewMe() {
+  const dark = S.theme === "dark";
+  return `${crumb([["Home", "#/"], ["Me", "#/me"]])}
+  <div class="wrap" style="max-width:560px">
+    <div style="padding:14px 0 0">
+      <div class="row gap-12">
+        <span class="iconchip round">${ico("user")}</span>
+        <span><h2 style="font-size:18px">Guest</h2><p class="small muted">Orders and repairs are saved on this device</p></span>
+      </div>
+    </div>
+
+    <div class="panel mt-24">
+      <div class="panel-head"><h3>Appearance</h3><span class="tag">${dark ? "Dark" : "Light"}</span></div>
+      <div class="panel-body">
+        <div class="seg">
+          <button class="seg-btn ${dark ? "" : "on"}" data-act="theme" data-mode="light">Light</button>
+          <button class="seg-btn ${dark ? "on" : ""}" data-act="theme" data-mode="dark">Dark</button>
+        </div>
+        <p class="tiny dim mt-10">Theme is saved on this device.</p>
+      </div>
+    </div>
+
+    <div class="panel mt-16">
+      <div class="panel-head"><h3>Account</h3></div>
+      <div class="panel-body" style="padding:0">
+        ${[["My orders", "#/orders", "package"], ["Track a repair", "#/track", "clip"], ["Delivery location", "#loc", "pin"], ["Contact the shop", "#/contact", "phone"], ["About us", "#/about", "home"], ["Help & FAQ", "#/faq", "alert"]]
+          .map(r => `<a class="row between" href="${r[1]}" data-act="${r[1] === "#loc" ? "location" : ""}" style="padding:13px 18px;border-bottom:1px solid var(--line)"><span class="row gap-10">${ico(r[2])}<span class="small">${r[0]}</span></span>${ico("chevron")}</a>`).join("")}
+      </div>
+    </div>
+
+    <div class="row gap-8 mt-16" style="padding-bottom:32px">
+      <a class="btn btn-ghost" style="flex:1" href="#/services">Services</a>
+      <a class="btn btn-ghost" style="flex:1" href="#/contact">Contact</a>
+    </div>
+  </div>`;
+}
+
+function viewOrders() {
+  const list = S.orders.slice().reverse();
+  return `
+  ${crumb([["Home", "#/"], ["My orders", "#/orders"]])}
+  <div class="wrap">
+    <div style="padding:16px 0 0"><h1>My orders</h1><p class="small muted mt-6">Saved on this device in the demo.</p></div>
+    <div style="padding:24px 0 56px;max-width:720px">
+      ${list.length ? list.map(o => `
+        <div class="ord">
+          <div class="ord-h"><div><b class="mono small">${esc(o.id)}</b> <span class="tiny dim">· ${dateIn(o.created)}</span></div><span class="tag ok">${esc(o.status)}</span></div>
+          <div class="ord-b">
+            ${o.items.map(it => `<div class="ordline"><span>${esc(it.name)} <span class="dim">× ${it.qty}</span></span><b>${money(it.price * it.qty)}</b></div>`).join("")}
+            <div class="hr" style="margin:6px 0"></div>
+            <div class="ordline"><span>Deliver to</span><span>${esc(o.address)}, ${esc(o.city)} ${esc(o.pincode)}</span></div>
+            <div class="ordline" style="font-weight:700"><span>Total</span><span>${money(o.total)}</span></div>
+          </div>
+        </div>`).join("")
+        : `<div class="empty">${ico("package")}<p style="font-weight:600;color:var(--ink)">No orders yet</p><a class="btn btn-ghost btn-sm mt-16" href="#/">Browse products</a></div>`}
+    </div>
+  </div>`;
+}
+
+function viewAbout() {
+  return `
+  ${crumb([["Home", "#/"], ["About", "#/about"]])}
+  <div class="wrap" style="max-width:720px">
+    <div style="padding:16px 0 56px">
+      <h1>About the shop</h1>
+      <p class="lead mt-16">Tribhuwan Electronics opened in 2017 as a two-table repair corner on Main Market Road. Customers kept asking where to buy the parts we were fitting, so a display counter appeared — and then the whole shop.</p>
+      <p class="lead mt-16">Today we sell new and refurbished electronics, full-house electrical material, and run a repair desk with chip-level phone work. What has not changed: the price is told before the work starts, and a repair that cannot be done costs nothing.</p>
+      <div class="hr"></div>
+      <div class="stack gap-10">
+        ${["Free diagnosis, written estimate, work only after your approval",
+           "Genuine spares where available, OEM grade labelled where not",
+           "30-day labour warranty on every repair",
+           "GST invoice on every sale and service",
+           "Old part returned to you unless you say otherwise"]
+          .map(t => `<div class="row gap-10" style="align-items:flex-start"><span style="color:var(--ok);margin-top:2px">${ico("check")}</span><span class="small">${esc(t)}</span></div>`).join("")}
+      </div>
+      <div class="hr"></div>
+      <table class="spec-table">
+        <tr><td>GSTIN</td><td>${esc(STORE.gst)}</td></tr>
+        <tr><td>Address</td><td>${esc(STORE.address)}</td></tr>
+        <tr><td>Hours</td><td>Mon–Sat 10am–9pm · Sun 11am–6pm</td></tr>
+        <tr><td>Phone</td><td>${esc(STORE.phone)}</td></tr>
+      </table>
+      <div class="row gap-10 mt-24 wrapf">
+        <a class="btn btn-ghost" href="#/contact">Contact</a>
+        <a class="btn btn-ghost" href="#/services">Services</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewContact() {
+  return `
+  ${crumb([["Home", "#/"], ["Contact", "#/contact"]])}
+  <div class="wrap">
+    <div class="two" style="padding:16px 0 56px">
+      <div>
+        <h1>Contact</h1>
+        <p class="lead mt-10">Walk in with the device, or send a message and we will keep the part ready.</p>
+        <div class="panel mt-24">
+          <div class="panel-head"><h3>Send a message</h3></div>
+          <div class="panel-body">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="cName">Name <span class="req">*</span></label><input class="input" id="cName" name="name" autocomplete="name"></div>
+                <div class="field"><label for="cPhone">Mobile <span class="req">*</span></label><input class="input" id="cPhone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+                <div class="field full"><label for="cTopic">Topic</label>
+                  <select class="input" id="cTopic" name="topic"><option>Product enquiry</option><option>Repair question</option><option>Installation quote</option><option>Bulk order</option><option>Warranty or return</option></select>
+                </div>
+                <div class="field full"><label for="cMsg">Message <span class="req">*</span></label><textarea class="textarea" id="cMsg" name="message" placeholder="Model number, fault, or what you need."></textarea></div>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">${ico("mail")} Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="sticky">
+        <div class="panel">
+          <div class="panel-head"><h3>Shop details</h3></div>
+          <div class="panel-body stack gap-16">
+            <div class="row gap-12" style="align-items:flex-start"><span class="iconchip">${ico("pin")}</span>
+              <span><b class="small">Address</b><p class="small muted mt-6">${esc(STORE.address)}</p>
+              <a class="link small" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE.mapsQuery)}" target="_blank" rel="noopener">Get directions ${ico("arrowRight")}</a></span>
+            </div>
+            <div class="row gap-12" style="align-items:flex-start"><span class="iconchip">${ico("clock")}</span>
+              <span><b class="small">Hours</b><p class="small muted mt-6">Mon–Sat 10:00 am – 9:00 pm<br>Sunday 11:00 am – 6:00 pm</p></span>
+            </div>
+            <div class="row gap-12" style="align-items:flex-start"><span class="iconchip">${ico("phone")}</span>
+              <span><b class="small">Phone / WhatsApp</b><p class="small muted mt-6">${esc(STORE.phone)}<br>${esc(STORE.email)}</p></span>
+            </div>
+            <div class="row gap-8">
+              <a class="btn btn-primary btn-sm" style="flex:1" href="tel:${STORE.phone.replace(/\s/g, "")}">Call</a>
+              <a class="btn btn-ghost btn-sm" style="flex:1" href="https://wa.me/${STORE.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewFaq() {
+  return `
+  ${crumb([["Home", "#/"], ["Help", "#/faq"]])}
+  <div class="wrap" style="max-width:760px">
+    <div style="padding:16px 0 56px">
+      <h1>Help</h1>
+      <p class="lead mt-10">Warranty, returns, estimates and delivery — answered the way we answer at the counter.</p>
+      <div class="panel mt-24"><div class="panel-body">
+        ${FAQS.map(f => `<div class="acc-item"><button class="acc-q" data-act="acc" aria-expanded="false">${esc(f.q)}${ico("plus")}</button><div class="acc-a">${esc(f.a)}</div></div>`).join("")}
+      </div></div>
+      <div class="row gap-8 wrapf mt-24">
+        ${Object.keys(POLICIES).map(k => `<button class="chip" data-act="policy" data-key="${k}">${esc(POLICIES[k].title)}</button>`).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- router ---------- */
+function parseHash() {
+  const raw = (location.hash || "#/").replace(/^#/, "");
+  const [path, qs] = raw.split("?");
+  return { seg: (path || "/").split("/").filter(Boolean), q: new URLSearchParams(qs || "") };
+}
+
+const TAB_LABELS = {
+  all: "All", mobiles: "Mobiles", fans: "Fans", wiring: "Cables", switches: "Switches",
+  lighting: "Lights", appliances: "Appliances", power: "Inverters",
+  security: "CCTV", accessories: "Chargers"
+};
+const SERVICE_LABELS = {
+  all: "All services", "repair-and-maintenance": "Repair", installation: "Installation",
+  amc: "Maintenance", "inverter-battery": "Inverter", cctv: "CCTV",
+  wiring: "Wiring", "bulk-supply": "Bulk supply"
+};
+function tabBar(items, activeId) {
+  return `<div class="tabbar"><div class="wrap"><div class="tabbar-in" id="tabbarIn">
+    <div class="tab-scroll" id="tabScroll" role="tablist">
+      ${items.map((it, i) => `${i ? '<span class="sep" aria-hidden="true"></span>' : ""}<a class="tab${it.id === activeId ? " on" : ""}" href="${it.href}" role="tab" aria-selected="${it.id === activeId}">${ico(it.icon)}<span>${esc(it.label)}</span></a>`).join("")}
+    </div>
+    <span class="fade fade-l" aria-hidden="true"></span>
+    <span class="fade fade-r" aria-hidden="true"></span>
+  </div></div></div>`;
+}
+
+function shopTabs(activeId) {
+  const items = [{ id: "all", label: TAB_LABELS.all, icon: "layers", href: "#/c/all" }].concat(
+    CATEGORIES.map(c => ({ id: c.id, label: TAB_LABELS[c.id] || c.name, icon: c.icon, href: "#/c/" + c.id }))
+  );
+  return tabBar(items, activeId);
+}
+
+function serviceTabs(activeSlug) {
+  const items = [{ id: "all", label: SERVICE_LABELS.all, icon: "layers", href: "#/services" }].concat(
+    SERVICE_PAGES.map(s => ({ id: s.slug, label: SERVICE_LABELS[s.slug] || s.name, icon: s.icon, href: "#/s/" + s.slug }))
+  );
+  return tabBar(items, activeSlug);
+}
+
+function syncHeader() {
+  const h = $("#hdr");
+  if (h) document.documentElement.style.setProperty("--hdr", h.offsetHeight + "px");
+}
+
+function paint() {
+  const { seg, q } = parseHash();
+  const app = $("#app");
+  let html = "";
+
+  if (seg.length === 0) html = viewHome();
+  else if (seg[0] === "c") html = viewCategory(seg[1] || "all", q.get("q") || "");
+  else if (seg[0] === "search") html = viewCategory("all", q.get("q") || "");
+  else if (seg[0] === "p") html = viewProduct(seg[1]);
+  else if (seg[0] === "services") html = viewServices();
+  else if (seg[0] === "s") html = viewService(seg[1]);
+  else if (seg[0] === "track") html = viewTrack(q);
+  else if (seg[0] === "checkout") html = viewCheckout();
+  else if (seg[0] === "orders") html = viewOrders();
+  else if (seg[0] === "cart") html = viewCartPage();
+  else if (seg[0] === "me") html = viewMe();
+  else if (seg[0] === "about") html = viewAbout();
+  else if (seg[0] === "contact") html = viewContact();
+  else if (seg[0] === "faq") html = viewFaq();
+  else html = viewHome();
+
+  app.innerHTML = html;
+  document.body.classList.toggle("no-tabs", !app.querySelector(".tabbar"));
+  const isShop = ["", "c", "p", "search", "checkout", "orders"].includes(seg[0] || "");
+  document.body.dataset.section = isShop ? "shop" : "service";
+  syncHeader();
+  bind();
+  window.scrollTo(0, 0);
+  document.body.classList.remove("tabs-hidden", "nav-hidden");
+}
+
+function route() { closeAll(); paint(); }
+
+/* ---------- bindings for the current view ---------- */
+function bind() {
+
+  const strip = $("#tabScroll");
+  const activeTab = $(".tab.on");
+  if (strip && activeTab) {
+    const ar = activeTab.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    strip.scrollLeft += (ar.left - sr.left) - (sr.width - ar.width) / 2;
+  }
+  if (strip) {
+    const bar = $("#tabbarIn");
+    const syncFades = () => {
+      if (!bar) return;
+      bar.classList.toggle("show-l", strip.scrollLeft > 4);
+      bar.classList.toggle("show-r", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+    };
+    strip.addEventListener("scroll", syncFades, { passive: true });
+    window.addEventListener("resize", syncFades);
+    syncFades();
+    strip.addEventListener("wheel", e => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const atStart = strip.scrollLeft <= 0;
+      const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+      if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) {
+        strip.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  const issue = $("#rIssue");
+  if (issue) issue.addEventListener("change", updateEstimate);
+  updateEstimate();
+
+  $$('input[name="mode"]').forEach(r => r.addEventListener("change", () => {
+    r.closest(".seg").querySelectorAll("label").forEach(l => l.classList.toggle("on", l.contains(r)));
+    const f = $("#addrField"); if (f) f.classList.toggle("hide", r.value !== "home");
+  }));
+  $$('.seg input[name="pay"]').forEach(r => r.addEventListener("change", () => {
+    r.closest(".seg").querySelectorAll("label").forEach(l => l.classList.toggle("on", l.contains(r)));
+  }));
+  const d = $("#rDate"); if (d) d.min = new Date().toISOString().slice(0, 10);
+
+  refreshCart();
+}
+
+function updateEstimate() {
+  const sel = $("#rIssue"); if (!sel) return;
+  const opt = sel.options[sel.selectedIndex];
+  const box = $("#estBox");
+  if (!box) return;
+  if (!opt || !opt.value) { box.classList.add("hide"); return; }
+  $("#estRange").textContent = `${money(+opt.dataset.from)} – ${money(+opt.dataset.to)} · ${opt.dataset.time}`;
+  box.classList.remove("hide");
+}
+
+/* ---------- form helpers ---------- */
+const phoneOk = v => /^[6-9]\d{9}$/.test(String(v).replace(/\D/g, ""));
+function fail(el, msg) {
+  if (!el) { toast(msg); return false; }
+  el.classList.add("err");
+  const f = el.closest(".field");
+  if (f) {
+    let m = f.querySelector(".err-msg");
+    if (!m) { m = document.createElement("span"); m.className = "err-msg"; f.appendChild(m); }
+    m.textContent = msg;
+  }
+  el.focus();
+  return false;
+}
+function clearErrs(form) {
+  form.querySelectorAll(".err").forEach(e => e.classList.remove("err"));
+  form.querySelectorAll(".err-msg").forEach(e => e.remove());
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener("click", e => {
+  const acc = e.target.closest(".acc-q");
+  if (acc) {
+    const item = acc.closest(".acc-item");
+    const open = item.classList.toggle("open");
+    acc.setAttribute("aria-expanded", open ? "true" : "false");
+    return;
+  }
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const { act, id } = t.dataset;
+
+  if (act === "add") addToCart(id, 1);
+  else if (act === "add-qty") addToCart(id, +(($("#pq") || {}).textContent || 1));
+  else if (act === "pq") { const el = $("#pq"); if (el) el.textContent = Math.max(1, Math.min(10, +el.textContent + (+t.dataset.d))); }
+  else if (act === "buy") { addToCart(id, +(($("#pq") || {}).textContent || 1)); location.hash = "#/checkout"; }
+  else if (act === "qty") setQty(id, +t.dataset.d);
+  else if (act === "rm") removeLine(id);
+  else if (act === "close") closeAll();
+  else if (act === "open-cart") openDrawer();
+
+  else if (act === "policy") { const p = POLICIES[t.dataset.key]; if (p) openModal(p.title, p.body.map(x => `<p>${esc(x)}</p>`).join("")); }
+  else if (act === "open-menu") openMenu();
+  else if (act === "theme") { S.theme = t.dataset.mode; DB.set("theme", S.theme); applyTheme(); paint(); }
+  else if (act === "location") { e.preventDefault(); openLocation(); }
+});
+
+/* ---------- search suggestions (header) ---------- */
+function hideSug() { const el = $("#sug"); if (el) el.classList.add("hide"); }
+function showSug() { const el = $("#sug"); if (el) el.classList.remove("hide"); }
+function renderSuggest(q) {
+  const body = $("#sug");
+  if (!body) return;
+  q = q.trim();
+  if (!q) { hideSug(); body.innerHTML = ""; return; }
+  const hits = PRODUCTS.filter(p => (p.name + " " + p.brand + " " + p.cat).toLowerCase().includes(q.toLowerCase())).slice(0, 6);
+  const cats = CATEGORIES.filter(c => c.name.toLowerCase().includes(q.toLowerCase())).slice(0, 3);
+  const svc = SERVICE_PAGES.filter(s => (s.name + " " + s.short).toLowerCase().includes(q.toLowerCase())).slice(0, 2);
+  if (!hits.length && !cats.length && !svc.length) {
+    body.innerHTML = `<div class="none">Nothing for “${esc(q)}”. Try “fan”, “wire” or “screen”.</div>`;
+    showSug();
+    return;
+  }
+  body.innerHTML = [
+    ...hits.map(p => `<a class="sres" href="#/p/${p.id}" data-sres><span class="thumb">${catIcon(p.cat)}</span><span><b>${esc(p.name)}</b><span>${esc(p.brand)} · ${money(p.price)}</span></span></a>`),
+    ...cats.map(c => `<a class="sres" href="#/c/${c.id}" data-sres><span class="thumb">${ico(c.icon)}</span><span><b>${esc(c.name)}</b><span>Category · ${PRODUCTS.filter(p => p.cat === c.id).length} products</span></span></a>`),
+    ...svc.map(s => `<a class="sres" href="#/s/${s.slug}" data-sres><span class="thumb">${ico(s.icon)}</span><span><b>${esc(s.name)}</b><span>Service · ${esc(s.price)}</span></span></a>`)
+  ].join("");
+  showSug();
+}
+
+/* ---------- forms ---------- */
+document.addEventListener("submit", e => {
+  const form = e.target;
+
+  if (form.id === "repairForm") {
+    e.preventDefault(); clearErrs(form);
+    const fd = new FormData(form);
+    const issue = REPAIR_ISSUES.find(r => r.id === fd.get("issue"));
+    const name = (fd.get("name") || "").trim(), phone = (fd.get("phone") || "").trim();
+    if (!issue) return fail($("#rIssue"), "Choose the closest fault");
+    if (name.length < 2) return fail($("#rName"), "Enter your name");
+    if (!phoneOk(phone)) return fail($("#rPhone"), "Enter a valid 10-digit mobile");
+    if (!form.querySelector('[name="consent"]').checked) return fail(form.querySelector('[name="consent"]'), "Please tick the box to continue");
+    const id = "VFX-R-" + (1001 + S.bookings.filter(b => !b.demo).length + 1);
+    S.bookings.push({
+      id, created: new Date().toISOString(), name, phone,
+      deviceType: fd.get("deviceType") || "Other", brand: (fd.get("brand") || "").trim(),
+      model: "", issueId: issue.id, issueName: issue.name,
+      desc: (fd.get("desc") || "").trim(), mode: fd.get("mode") || "drop",
+      date: fd.get("date") || "", slot: fd.get("slot") || "", address: (fd.get("address") || "").trim(),
+      estimate: { from: issue.from, to: issue.to }, status: 0
+    });
+    DB.set("bookings", S.bookings);
+    const panel = form.closest(".panel");
+    panel.querySelector(".panel-head").innerHTML = `<h3>Ticket created</h3><span class="tag ok">Confirmed</span>`;
+    panel.querySelector(".panel-body").innerHTML = `
+      <div class="center" style="padding:8px 0">
+        <div style="color:var(--ok);display:flex;justify-content:center;margin-bottom:10px">${ico("check")}</div>
+        <p style="font-weight:650;font-size:16px">${esc(id)}</p>
+        <p class="small muted mt-6">We will call ${esc(phone)} to confirm the slot.</p>
+        <div class="notice ok mt-16" style="text-align:left">${ico("wallet")}<div><b>${esc(issue.name)}</b><div class="small muted">Estimate ${money(issue.from)} – ${money(issue.to)} · ${esc(issue.time)}</div></div></div>
+        <a class="btn btn-primary btn-block mt-16" href="#/track?id=${id}">Track this repair</a>
+      </div>`;
+    toast("Ticket " + id + " created");
+    return;
+  }
+
+  if (form.id === "quoteForm") {
+    e.preventDefault(); clearErrs(form);
+    const fd = new FormData(form);
+    const name = (fd.get("name") || "").trim(), phone = (fd.get("phone") || "").trim();
+    if (name.length < 2) return fail(form.querySelector('[name="name"]'), "Enter your name");
+    if (!phoneOk(phone)) return fail(form.querySelector('[name="phone"]'), "Enter a valid 10-digit mobile");
+    S.enquiries.push({ type: "quote", service: form.dataset.svc, name, phone, area: (fd.get("area") || "").trim(), message: (fd.get("message") || "").trim(), at: new Date().toISOString() });
+    DB.set("enquiries", S.enquiries);
+    form.innerHTML = `<div class="center" style="padding:12px 0"><div style="color:var(--ok);display:flex;justify-content:center;margin-bottom:10px">${ico("check")}</div>
+      <p style="font-weight:650">Request sent</p><p class="small muted mt-6">We will call ${esc(phone)} within 24 working hours.</p></div>`;
+    toast("Quote request sent");
+    return;
+  }
+
+  if (form.id === "trackForm") {
+    e.preventDefault();
+    const v = ($("#tId").value || "").trim().toUpperCase();
+    if (!v) return toast("Enter a ticket number");
+    location.hash = "#/track?id=" + encodeURIComponent(v);
+    route();
+    return;
+  }
+
+  if (form.id === "checkoutForm") {
+    e.preventDefault(); clearErrs(form);
+    const fd = new FormData(form);
+    const name = (fd.get("name") || "").trim(), phone = (fd.get("phone") || "").trim();
+    const addr = (fd.get("address") || "").trim(), city = (fd.get("city") || "").trim(), pin = (fd.get("pincode") || "").trim();
+    if (name.length < 2) return fail($("#oName"), "Enter your name");
+    if (!phoneOk(phone)) return fail($("#oPhone"), "Enter a valid 10-digit mobile");
+    if (addr.length < 5) return fail($("#oAddr"), "Enter the delivery address");
+    if (city.length < 2) return fail($("#oCity"), "Enter the city");
+    if (!/^\d{6}$/.test(pin)) return fail($("#oPin"), "Enter a 6-digit PIN");
+    const sub = cartSub(), dl = delivery();
+    S.orders.push({
+      id: "VFX-ORD-" + (1001 + S.orders.length), created: new Date().toISOString(), status: "Placed",
+      name, phone, address: addr, city, pincode: pin, pay: fd.get("pay") || "cod",
+      items: S.cart.map(i => { const p = findP(i.id); return { id: i.id, name: p.name, price: p.price, qty: i.qty }; }),
+      total: sub + dl
+    });
+    DB.set("orders", S.orders);
+    S.cart = []; DB.set("cart", S.cart); refreshCart();
+    toast("Order placed");
+    location.hash = "#/orders";
+    return;
+  }
+
+  if (form.id === "contactForm") {
+    e.preventDefault(); clearErrs(form);
+    const fd = new FormData(form);
+    const name = (fd.get("name") || "").trim(), phone = (fd.get("phone") || "").trim(), msg = (fd.get("message") || "").trim();
+    if (name.length < 2) return fail($("#cName"), "Enter your name");
+    if (!phoneOk(phone)) return fail($("#cPhone"), "Enter a valid 10-digit mobile");
+    if (msg.length < 5) return fail($("#cMsg"), "Tell us a little more");
+    S.enquiries.push({ type: "contact", name, phone, topic: fd.get("topic"), message: msg, at: new Date().toISOString() });
+    DB.set("enquiries", S.enquiries);
+    form.reset();
+    toast("Message sent");
+    return;
+  }
+});
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", S.theme);
+  const meta = $("#themeColor");
+  if (meta) meta.setAttribute("content", S.theme === "dark" ? "#141410" : "#fbf9f2");
+}
+
+/* ---------- boot ---------- */
+function boot() {
+  applyTheme();
+  const locEl = $("#locText"); if (locEl) locEl.textContent = DB.get("area", "Pune 411001");
+  $("#locBtn")?.addEventListener("click", openLocation);
+  $("#buildStamp").textContent = BUILD;
+
+  $("#cartBtn").addEventListener("click", openDrawer);
+  $("#menuBtn")?.addEventListener("click", openMenu);
+  window.addEventListener("resize", syncHeader);
+  $("#overlay").addEventListener("click", closeAll);
+  $("#resetBtn").addEventListener("click", () => {
+    if (confirm("Clear cart, orders, repair tickets and preferences on this device?")) {
+      DB.clear();
+      S.cart = []; S.orders = []; S.bookings = []; S.enquiries = [];
+      toast("Cleared");
+      route(); refreshCart();
+    }
+  });
+
+  const hq = $("#hq");
+  const hqClear = $("#hqClear");
+  hq.addEventListener("input", () => {
+    hqClear.classList.toggle("hide", !hq.value);
+    renderSuggest(hq.value);
+  });
+  hq.addEventListener("focus", () => { if (hq.value.trim()) renderSuggest(hq.value); });
+  hq.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const v = hq.value.trim();
+      if (!v) return;
+      hideSug();
+      hq.blur();
+      location.hash = "#/search?q=" + encodeURIComponent(v);
+    }
+    if (e.key === "Escape") { hideSug(); hq.blur(); }
+  });
+  hqClear.addEventListener("click", () => { hq.value = ""; hqClear.classList.add("hide"); hideSug(); hq.focus(); });
+  $("#hForm").addEventListener("submit", e => e.preventDefault());
+  $("#sug").addEventListener("click", e => { if (e.target.closest("a")) { hideSug(); hq.blur(); hq.value = ""; hqClear.classList.add("hide"); } });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".hdr-search")) hideSug();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeAll();
+  });
+  window.addEventListener("hashchange", route);
+
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const b = document.body;
+    if (!b.classList.contains("no-tabs")) {
+      if (y < 40) b.classList.remove("tabs-hidden");
+      else if (y > lastY + 6) b.classList.add("tabs-hidden");
+      else if (y < lastY - 6) b.classList.remove("tabs-hidden");
+    }
+    if (y < 30) b.classList.remove("nav-hidden");
+    else if (y > lastY + 8) b.classList.add("nav-hidden");
+    else if (y < lastY - 8) b.classList.remove("nav-hidden");
+    lastY = y;
+  }, { passive: true });
+
+  refreshCart();
+  paint();
+}
+document.addEventListener("DOMContentLoaded", boot);
+
+</script>
+
+<script>
+/* =========================================================
+   Material 3 Expressive layer — ripple, scroll chrome.
+   Additive only: no existing function is touched.
+   ========================================================= */
+(function () {
+  /* touch/pointer ripple on the surfaces that can carry it */
+  var RIPPLE = '.btn, .chip, .tab, .seg-btn';
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest && e.target.closest(RIPPLE);
+    if (!t || t.hasAttribute('disabled')) return;
+    var r = t.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 1.5;
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px';
+    s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    t.appendChild(s);
+    window.setTimeout(function () { s.remove(); }, 640);
+  }, { passive: true });
+
+  /* app-bar elevation + chrome that steps out of the way */
+  var last = 0, queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      var hdr = document.getElementById('hdr');
+      if (hdr) hdr.classList.toggle('scrolled', y > 8);
+      if (y > 180 && y > last + 8) document.body.classList.add('tabs-hidden', 'nav-hidden');
+      else if (y < last - 8 || y < 96) document.body.classList.remove('tabs-hidden', 'nav-hidden');
+      last = y;
+      queued = false;
+    });
+  }
+  /* scroll surfaces: sirf usi taraf fade jahan aur content bacha hai */
+  var FADE_SEL = '.menu-body,.drawer-body,.modal-card,.sug';
+  function syncEdgeFade(el) {
+    if (!el || !el.style) return;
+    var max = el.scrollHeight - el.clientHeight;
+    var y = el.scrollTop || 0;
+    el.style.setProperty('--ft', y > 2 ? '22px' : '0px');
+    el.style.setProperty('--fb', (max - y) > 2 ? '22px' : '0px');
+  }
+  document.addEventListener('scroll', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches(FADE_SEL)) syncEdgeFade(el);
+  }, { passive: true, capture: true });
+
+  function syncAllFades() {
+    document.querySelectorAll(FADE_SEL).forEach(syncEdgeFade);
+  }
+  ['#menu', '#drawer', '#modal'].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    new MutationObserver(function () { requestAnimationFrame(syncAllFades); })
+      .observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  window.addEventListener('resize', syncAllFades);
+
+  /* menu mein wahi item highlight rahe jis page par hum hain */
+  function markMenuActive() {
+    var path = (location.hash || '#/').split('?')[0];
+    var links = [].slice.call(document.querySelectorAll('.menu-link'));
+    var exact = links.filter(function (a) { return (a.getAttribute('href') || '') === path; });
+    var target = exact[0];
+    /* koi exact match nahi (jaise #/s/repair-...): services section par jao */
+    if (!target && path.indexOf('#/s/') === 0) target = links.filter(function (a) { return a.getAttribute('href') === '#/services'; })[0];
+    links.forEach(function (a) { a.classList.toggle('on', a === target); });
+  }
+  window.addEventListener('hashchange', markMenuActive);
+  markMenuActive();
+
+  var idleTimer = null;
+  function markScrolling() {
+    document.body.classList.add('is-scrolling');
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { document.body.classList.remove('is-scrolling'); }, 160);
+  }
+  window.addEventListener('scroll', function () { onScroll(); markScrolling(); }, { passive: true });
+  onScroll();
+
+  /* ---------- scroll-driven slide-in ----------
+     Direction of the swipe decides where the list comes from:
+     scrolling down -> items rise from below, scrolling up -> they drop in
+     from above. Elements get .reveal from JS, so with JS off nothing hides. */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    /* Selected tab centre mein — tap par smooth glide, baaki navigation
+       (back/forward, link) par turant, taaki strip apne aap scroll hoti na dikhe. */
+    var userTouching = 0, tappedTab = false;
+
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (!e.target || !e.target.closest) return;
+        if (e.target.closest('.tab')) {
+          tappedTab = true;
+          window.setTimeout(function () { tappedTab = false; }, 800);
+        } else if (e.target.closest('.tab-scroll')) {
+          userTouching = Date.now();          /* khaali strip par ungli = swipe */
+        }
+      }, { passive: true, capture: true });
+    });
+
+    var centreTab = function (smooth) {
+      var strip = document.getElementById('tabScroll');
+      if (!strip) return;
+      if (Date.now() - userTouching < 450) return;
+      var on = strip.querySelector('.tab.on');
+      if (!on) return;
+      var max = Math.max(0, strip.scrollWidth - strip.clientWidth);
+      var target = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+      target = Math.max(0, Math.min(target, max));
+      if (Math.abs(strip.scrollLeft - target) <= 2) return;
+      if (smooth) strip.scrollTo({ left: target, behavior: 'smooth' });
+      else strip.scrollLeft = target;
+    };
+
+    var syncStrip = function () {
+      if (!document.getElementById('tabScroll')) return;
+      var smooth = tappedTab;
+      tappedTab = false;
+      var tries = 0;
+      var run = function () {
+        var s = document.getElementById('tabScroll');
+        if (!s) return;
+        if (s.scrollWidth - s.clientWidth <= 0 && tries++ < 4) { requestAnimationFrame(run); return; }
+        centreTab(smooth);
+      };
+      requestAnimationFrame(run);
+    };
+
+    var SELECTOR = '.pcard, .svc, .panel, .ord, .step, .acc-item, .tl, .empty, .pd-media, .cart-line, .citem';
+    var SCOPED = SELECTOR.split(',').map(function (x) { return '#app ' + x.trim(); }).join(',');
+    var dir = 1, lastY = window.scrollY || 0;
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      if (Math.abs(y - lastY) > 6) { dir = y > lastY ? 1 : -1; lastY = y; }
+    }, { passive: true });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target;
+        if (e.isIntersecting) {
+          el.style.setProperty('--dir', dir);
+          el.style.animationDelay = '';
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, { rootMargin: '-6% 0px -6% 0px' });
+
+    /* Har render par: pehle sab .reveal (hidden), phir agle frame mein
+       jo screen par hai unhe stagger ke saath .in — isliye animation har
+       baar chalti hai, sirf pehli load par nahi. */
+    var scan = function () {
+      var fresh = [];
+      document.querySelectorAll(SCOPED).forEach(function (el) {
+        if (el.dataset.rv) return;
+        el.dataset.rv = '1';
+        el.classList.add('reveal');
+        fresh.push(el);
+      });
+      if (!fresh.length) return;
+      /* ek paint .reveal (chhupa hua) ke saath, phir hi .in — tabhi transition chalti hai */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          var n = 0;
+          fresh.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < innerHeight && r.bottom > 0) {
+              el.style.animationDelay = Math.min(n++, 8) * 35 + 'ms';
+              el.classList.add('in');
+            } else {
+              io.observe(el);
+            }
+          });
+        });
+      });
+    };
+
+    var app = document.getElementById('app');
+    if (app) {
+      new MutationObserver(function (muts) {
+        var painted = muts.some(function (m) { return m.target === app; });
+        requestAnimationFrame(function () { scan(); if (painted) syncStrip(); });
+      }).observe(app, { childList: true, subtree: true });
+    }
+    scan();
+  }
+})();
+</script>
+</body>
+</html>
