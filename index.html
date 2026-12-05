@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tribhuwan Electronics — electronics, electrical and repairs</title>
-<meta name="description" content="Tribhuwan Electronics: mobiles, fans, wiring, switches, lighting, inverters and appliances, plus a repair and installation desk.">
+<title>Tribhuvan Electronics — electronics, electrical and repairs</title>
+<meta name="description" content="Tribhuvan Electronics: mobiles, fans, wiring, switches, lighting, inverters and appliances, plus a repair and installation desk.">
 <meta name="theme-color" content="#ffffff" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M18 5L9 18h6l-1 9 9-13h-6l1-9z' fill='white'/%3E%3C/svg%3E">
 <style>
 /* =========================================================
-   Tribhuwan Electronics — Material 3 Expressive rebuild
+   Tribhuvan Electronics — Material 3 Expressive rebuild
    Layers: 1 tokens · 2 base · 3 type · 4 layout · 5 components
            6 chrome (glass) · 7 views · 8 motion
    Notes: every legacy token name is kept so the existing
@@ -27,10 +27,7 @@
   --on-primary-container:#211b00;
 
   --tertiary:#8a4b00;
-  --on-tertiary:#ffffff;
   --tertiary-container:#ffddb8;
-  --on-tertiary-container:#2c1600;
-
   --error:#ba1a1a;
   --error-container:#ffdad6;
 
@@ -56,7 +53,6 @@
   --r-xs:12px;
   --r-sm:16px;
   --r-md:20px;
-  --r:24px;
   --r-lg:28px;
   --r-xl:36px;
   --r-full:999px;
@@ -75,27 +71,17 @@
   --shadow-xl:0 24px 64px rgba(27,27,33,.22);
 
   /* legacy aliases used by markup + inline styles */
-  --bg:var(--surface);
   --bg-soft:var(--surface-container-low);
-  --bg-elev:var(--surface-container-lowest);
   --ink:var(--on-surface);
   --ink-2:var(--on-surface-variant);
   --ink-3:#5a584c;
   --line:#e8e4d9;
   --line-2:var(--outline-variant);
-  --accent:var(--primary);
-  --accent-ink:var(--on-primary);
-  --accent-soft:var(--primary-container);
   --ok:var(--success);
-  --ok-soft:var(--success-container);
-  --warn:var(--warning);
-  --warn-soft:var(--warning-container);
-  --danger:var(--error);
-
   --max:1120px;
+  --gutter:24px;
   --hdr:76px;
   --tabs-h:44px;
-  --bar-bg:color-mix(in srgb,var(--surface) 86%,transparent);
   --bar-blur:saturate(170%) blur(18px);
   --font:"Roboto Flex","Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 }
@@ -109,14 +95,9 @@
   --on-primary-container:#f8e9a8;
 
   --tertiary:#ffb86b;
-  --on-tertiary:#4a2800;
   --tertiary-container:#6b3d00;
-  --on-tertiary-container:#ffdcbe;
-
   --error:#ffb4ab;
   --error-container:#93000a;
-  --on-error-container:#ffdad6;
-
   --surface:#141410;
   --surface-dim:#0f0f0b;
   --surface-container-lowest:#0f0f0b;
@@ -142,13 +123,10 @@
   --ink-3:#b6b3a4;
   --line:#2d2d25;
   --line-2:var(--outline-variant);
-  --bg-elev:var(--surface-container-low);
-  --bar-bg:color-mix(in srgb,var(--surface) 72%,transparent);
 }
 
 /* ---------- 2. base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
 html.lock,body.lock{overflow:hidden}
 body{
   margin:0;background:var(--surface);color:var(--on-surface);
@@ -162,7 +140,7 @@ body.no-tabs{padding-top:var(--hdr)}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .tab,.btn,.chip,.seg-btn,.menu-link,.iconbtn,.tabbar{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,h4,p{margin:0}
@@ -225,13 +203,13 @@ h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   font-size:15px;font-weight:650;letter-spacing:.005em;white-space:nowrap;
   border:1px solid transparent;
   transition:background var(--t),color var(--t),border-color var(--t),
-             border-radius 260ms var(--ease-spring),
-             transform 260ms var(--ease-spring),box-shadow var(--t-med);
+             
+             transform 140ms var(--ease-standard),box-shadow var(--t-med);
   will-change:transform;
 }
 .btn svg{width:19px;height:19px}
 .btn:hover{border-radius:var(--r-sm)}
-.btn:active{transform:scale(.955);border-radius:var(--r-xs)}
+.btn:active{transform:scale(.955)}
 .btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 10px color-mix(in srgb,var(--primary) 30%,transparent)}
 .btn-primary:hover{background:color-mix(in srgb,var(--primary) 90%,var(--on-primary));box-shadow:0 6px 20px color-mix(in srgb,var(--primary) 38%,transparent)}
 .btn-ghost{border-color:var(--outline-variant);background:transparent;color:var(--on-surface)}
@@ -240,7 +218,7 @@ h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
 .btn-lg{height:56px;padding:0 32px;font-size:16px}
 .btn-block{width:100%}
 .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
-.btn[disabled]:active{transform:none;border-radius:var(--r-full)}
+.btn[disabled]:active{transform:none}
 
 .ripple{
   position:absolute;border-radius:50%;pointer-events:none;
@@ -272,10 +250,10 @@ h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   border:1px solid var(--outline-variant);background:transparent;
   font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;
   transition:background var(--t),color var(--t),border-color var(--t),
-             border-radius 240ms var(--ease-spring),transform 240ms var(--ease-spring);
+             transform 140ms var(--ease-standard);
 }
 .chip:hover{background:var(--surface-container-high);color:var(--on-surface);border-color:var(--outline)}
-.chip:active{transform:scale(.96);border-radius:var(--r-full)}
+.chip:active{transform:scale(.96)}
 .chip.on{background:var(--primary-container);border-color:transparent;color:var(--on-primary-container)}
 
 .iconchip{
@@ -309,23 +287,27 @@ h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
 /* ---------- 6a. app bar (glass) ---------- */
 .hdr{
   position:fixed;top:0;left:0;right:0;z-index:60;
-  background:var(--bar-bg);
-  -webkit-backdrop-filter:var(--bar-blur);
-  backdrop-filter:var(--bar-blur);
-  border-bottom:1px solid transparent;
-  transition:background var(--t-med),border-color var(--t-med),box-shadow var(--t-med);
+  background:none;border:0;
 }
-.hdr.scrolled{
-  border-bottom-color:var(--line);
-  box-shadow:0 1px 0 color-mix(in srgb,var(--outline-variant) 40%,transparent),0 8px 24px rgba(27,27,33,.06);
-  background:color-mix(in srgb,var(--surface) 84%,transparent);
+/* poora glass ek hi layer mein — koi seam/line nahi */
+.hdr::before{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    var(--surface) 0,
+    var(--surface) 1px,
+    color-mix(in srgb,var(--surface) 94%,transparent) 6px,
+    color-mix(in srgb,var(--surface) 96%,transparent) calc(100% - 6px),
+    color-mix(in srgb,var(--surface) 94%,transparent) 100%);
+  -webkit-backdrop-filter:var(--bar-blur);backdrop-filter:var(--bar-blur);
 }
-.hdr::after{
-  content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;
-  background:linear-gradient(to bottom,var(--surface) 0%,color-mix(in srgb,var(--surface) 60%,transparent) 40%,transparent 100%);
-  pointer-events:none;display:none;
+/* ramp sirf tab, jab strip chhup jaye — warna header aur strip ke beech seam dikhta hai */
+body.tabs-hidden .hdr::before,
+body.no-tabs .hdr::before{
+  bottom:-6px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 6px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 6px),transparent 100%);
 }
-body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
 .hdr-row{
   display:grid;grid-template-columns:auto auto 1fr auto auto;
   grid-template-areas:"menu brand search loc cart";
@@ -366,31 +348,30 @@ body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
   font-size:11.5px;font-weight:650;color:var(--on-surface);
   background:var(--surface-container-high);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring);
+  transition:background var(--t),color var(--t);
 }
 .loc:hover{background:var(--primary-container);color:var(--on-primary-container);border-radius:var(--r-xs)}
 .loc svg{width:14px;height:14px;color:var(--primary);flex:0 0 auto}
 .loc span{overflow:hidden;text-overflow:ellipsis}
 
-.hdr-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:4px}
 .iconbtn{
   width:40px;height:40px;border-radius:var(--r-full);display:grid;place-items:center;
   color:var(--on-surface-variant);position:relative;
-  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+  transition:background var(--t),color var(--t),transform 140ms var(--ease-standard);
 }
 .iconbtn:hover{background:var(--surface-container-high);color:var(--on-surface);border-radius:var(--r-sm)}
-.iconbtn:active{transform:scale(.92);border-radius:var(--r-xs)}
+.iconbtn:active{transform:scale(.92)}
 .iconbtn svg{width:22px;height:22px}
 .iconbtn.edge-l{
   width:36px;height:36px;border-radius:var(--r-xs);
   background:var(--surface-container-high);color:var(--on-surface);
-  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+  transition:background var(--t),color var(--t),transform 140ms var(--ease-standard);
 }
 .iconbtn.edge-l svg{width:18px;height:18px}
 .iconbtn.edge-r{
   grid-area:cart;width:36px;height:36px;border-radius:var(--r-xs);
   background:var(--surface-container-high);color:var(--on-surface);
-  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+  transition:background var(--t),color var(--t),transform 140ms var(--ease-standard);
 }
 .iconbtn.edge-r svg{width:18px;height:18px}
 .iconbtn.edge-r:hover{background:var(--primary-container);color:var(--on-primary-container)}
@@ -401,7 +382,7 @@ body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
   box-shadow:0 0 0 2px var(--surface);
   font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1;
   pointer-events:none;
-  animation:pop 320ms var(--ease-spring);
+  animation:pop 240ms var(--ease-standard);
 }
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 
@@ -419,26 +400,53 @@ body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
 }
 .hsearch > svg{width:20px;height:20px;color:var(--ink-2);flex:0 0 auto}
 .hsearch input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15.5px;font-weight:450}
-.hsearch input::placeholder{color:var(--ink-3)}
+.hsearch input::placeholder{color:transparent}
+.hsearch .ph{
+  position:absolute;left:52px;top:50%;transform:translateY(-50%);
+  color:var(--ink-3);font-size:15.5px;pointer-events:none;white-space:nowrap;
+  overflow:hidden;max-width:calc(100% - 96px);
+  transition:opacity 150ms linear,transform 180ms var(--ease-standard);
+}
+.hsearch.has-val .ph{opacity:0;transform:translateY(-50%) translateX(6px)}
 .hsearch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .hsearch .clr{
   width:32px;height:32px;border-radius:var(--r-full);display:grid;place-items:center;flex:0 0 auto;
-  color:var(--ink-2);background:var(--surface-container);transition:background var(--t),color var(--t),transform var(--t);
+  color:var(--ink-2);background:var(--surface-container);
+  opacity:0;transform:scale(.72);pointer-events:none;
+  transition:background var(--t),color var(--t),opacity 140ms linear,transform 160ms var(--ease-standard);
 }
+.hsearch.has-val .clr{opacity:1;transform:none;pointer-events:auto}
+.hsearch .clr:active{transform:scale(.9)}
 .hsearch .clr:hover{background:var(--surface-container-highest);color:var(--on-surface);transform:rotate(90deg)}
 .hsearch .clr svg{width:14px;height:14px}
 
 /* suggestions */
 .sug{
   position:absolute;left:-1px;right:-1px;top:calc(100% + 10px);z-index:70;
-  background:color-mix(in srgb,var(--surface-container-lowest) 92%,transparent);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  background:var(--surface-container-lowest);
   border:1px solid var(--line);border-radius:var(--r-lg);
   box-shadow:var(--shadow-xl);overflow-y:auto;max-height:min(62vh,440px);
-  padding:8px;
-  animation:sugIn 220ms var(--ease-spring) backwards;
+  padding:8px;height:auto;scrollbar-width:none;
+  opacity:1;transform:none;visibility:visible;
+  transform-origin:top center;will-change:opacity,transform;
+  transition:height 190ms var(--ease-standard),opacity 120ms linear,transform 170ms var(--ease-spring),visibility 0s linear 0s;
 }
-@keyframes sugIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.sug::-webkit-scrollbar{display:none}
+.sug::before,.sug::after{
+  content:"";position:sticky;left:0;right:0;display:block;height:14px;z-index:2;
+  pointer-events:none;opacity:0;transition:opacity 170ms linear;
+}
+.sug::before{top:-8px;margin-bottom:-14px;
+  background:linear-gradient(to bottom,var(--surface-container-lowest) 25%,transparent)}
+.sug::after{bottom:-8px;margin-top:-14px;
+  background:linear-gradient(to top,var(--surface-container-lowest) 25%,transparent)}
+.sug.can-up::before{opacity:1}
+.sug.can-down::after{opacity:1}
+.sug.hide{
+  display:block !important;opacity:0;transform:translateY(-8px) scale(.97);
+  pointer-events:none;visibility:hidden;
+  transition:opacity 100ms linear,transform 140ms var(--ease-standard),visibility 0s linear 140ms;
+}
 .sug a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);
   transition:background var(--t),transform var(--t)}
 .sug a:hover,.sug a:focus-visible{background:var(--surface-container-high)}
@@ -451,18 +459,25 @@ body.no-tabs .hdr::after,body.tabs-hidden .hdr::after{display:block}
 
 /* ---------- 6b. tabs ---------- */
 .tabbar{
-  position:fixed;top:calc(var(--hdr) - 1px);left:0;right:0;z-index:50;
-  background:var(--bar-bg);
+  position:fixed;top:calc(var(--hdr) - 1px);left:0;right:0;z-index:59;
+  background:transparent;visibility:visible;
+  transition:transform var(--t-med),opacity var(--t-med),visibility 0s linear 0s;
+}
+/* glass layer: blur upar full, neeche dheere-dheere khatam */
+.tabbar::before{
+  content:"";position:absolute;inset:0 0 -10px 0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
   -webkit-backdrop-filter:var(--bar-blur);backdrop-filter:var(--bar-blur);
-  transition:transform var(--t-med),opacity var(--t-med);
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent 100%);
 }
-body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:none}
-.tabbar::after{
-  content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 70%,transparent),transparent);
-  pointer-events:none;
+body.tabs-hidden .tabbar{
+  transform:translateY(-100%);opacity:0;pointer-events:none;
+  visibility:hidden;
+  /* opacity jaldi khatam — warna strip search bar ke upar se guzarti dikhti hai */
+  transition:transform var(--t-med),opacity 110ms linear,visibility 0s linear 280ms;
 }
-.tabbar-in{position:relative;display:flex;align-items:stretch;height:var(--tabs-h);gap:0}
+.tabbar-in{position:relative;display:flex;align-items:stretch;height:var(--tabs-h);gap:0;--fl:0;--fr:0}
 .tab-scroll{display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:0}
 .tab-scroll::-webkit-scrollbar{display:none}
 .tab{
@@ -476,7 +491,7 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
   content:"";position:absolute;left:11px;right:8px;bottom:0;height:3px;
   border-radius:3px 3px 0 0;background:var(--primary);
   transform:scaleX(0);transform-origin:center;
-  transition:transform 340ms var(--ease-spring),opacity 200ms var(--ease-standard);
+  transition:transform 260ms var(--ease-standard),opacity 180ms var(--ease-standard);
   opacity:0;
 }
 .tab.on::after{transform:scaleX(1);opacity:1}
@@ -485,11 +500,9 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
 .tab.on{color:var(--primary);background:transparent;font-weight:700}
 .tab.on svg{opacity:1}
 .sep{width:1px;height:18px;align-self:center;background:var(--line-2);flex:0 0 auto;margin:0 1px}
-.fade{position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity var(--t);z-index:3}
-.fade-l{left:0;background:linear-gradient(to right,var(--surface),transparent)}
-.fade-r{right:0;background:linear-gradient(to left,var(--surface),transparent)}
-.tabbar-in.show-l .fade-l{opacity:1}
-.tabbar-in.show-r .fade-r{opacity:1}
+.fade{position:absolute;top:0;bottom:0;width:calc(28px + var(--gutter));pointer-events:none;opacity:0;transition:opacity 180ms linear;z-index:3}
+.fade-l{left:calc(-1 * var(--gutter));opacity:var(--fl);background:linear-gradient(to right,var(--surface) 0%,var(--surface) 40%,color-mix(in srgb,var(--surface) 80%,transparent) 66%,transparent 100%)}
+.fade-r{right:calc(-1 * var(--gutter));opacity:var(--fr);background:linear-gradient(to left,var(--surface) 0%,var(--surface) 40%,color-mix(in srgb,var(--surface) 80%,transparent) 66%,transparent 100%)}
 
 /* ---------- 6d. side menu, drawer, scrim, dialog ---------- */
 .overlay{
@@ -523,13 +536,13 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
   position:relative;overflow:hidden;
   display:block;padding:14px 16px;border-radius:var(--r-sm);
   font-size:16px;font-weight:650;color:var(--on-surface);
-  transition:background var(--t),color var(--t),border-radius 260ms var(--ease-spring),transform 260ms var(--ease-spring);
+  transition:background var(--t),color var(--t),transform 140ms var(--ease-standard);
 }
 .menu-link span{display:block;font-size:13px;font-weight:450;color:var(--ink-3);margin-top:3px;line-height:1.45}
 .menu-link:hover{background:var(--surface-container-high);border-radius:var(--r-lg)}
 .menu-link.on{background:var(--primary-container);color:var(--on-primary-container)}
 .menu-link.on span{color:color-mix(in srgb,var(--on-primary-container) 72%,transparent)}
-.menu-link:active{transform:scale(.985);border-radius:var(--r-xs)}
+.menu-link:active{transform:scale(.985)}
 .menu-foot{padding:16px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface-container) 70%,transparent)}
 
 .drawer{
@@ -596,7 +609,7 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
   background:var(--surface-container-lowest);
   transition:transform 300ms var(--ease-spring),box-shadow var(--t-med);
 }
-.pcard:active{border-radius:var(--r-sm);transform:scale(.985)}
+.pcard:active{transform:scale(.985)}
 @media(hover:hover){
   .pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
   .pcard:hover .pmedia svg.art{transform:scale(1.08) rotate(-2deg)}
@@ -651,14 +664,14 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
   display:flex;gap:16px;padding:20px;border-radius:var(--r-lg);
   background:var(--surface-container-low);
   border:1px solid transparent;
-  transition:transform 320ms var(--ease-spring),background var(--t-med),box-shadow var(--t-med),border-color var(--t);
+  transition:transform 220ms var(--ease-standard),background var(--t-med),box-shadow var(--t-med),border-color var(--t);
 }
 .svc:hover{background:var(--surface-container);transform:translateY(-3px);box-shadow:var(--shadow)}
 .svc:active{transform:scale(.99)}
 .svc .si{
   width:52px;height:52px;border-radius:var(--r-sm);display:grid;place-items:center;flex:0 0 auto;
   background:var(--primary-container);color:var(--on-primary-container);
-  transition:border-radius 320ms var(--ease-spring),transform 320ms var(--ease-spring);
+  transition:transform 180ms var(--ease-standard);
 }
 .svc:hover .si{border-radius:var(--r-full);transform:rotate(-6deg)}
 .svc .si svg{width:26px;height:26px}
@@ -688,7 +701,7 @@ body.tabs-hidden .tabbar{transform:translateY(-100%);opacity:0;pointer-events:no
   width:100%;height:54px;border-radius:var(--r-sm);
   border:1px solid var(--outline-variant);background:var(--surface-container-lowest);
   padding:0 16px;font-size:15.5px;
-  transition:border-color var(--t),box-shadow var(--t-med),background var(--t),border-radius 260ms var(--ease-spring);
+  transition:border-color var(--t),box-shadow var(--t-med),background var(--t);
 }
 .textarea{height:auto;min-height:110px;padding:14px 16px;resize:vertical;line-height:1.6}
 .input:hover,.textarea:hover,select.input:hover{border-color:var(--outline)}
@@ -712,14 +725,14 @@ select.input{
 .seg-btn{
   height:46px;border-radius:var(--r-full);border:1px solid var(--outline-variant);background:transparent;
   font-size:14px;font-weight:650;color:var(--ink-2);
-  transition:background var(--t),border-color var(--t),color var(--t),border-radius 260ms var(--ease-spring);
+  transition:background var(--t),border-color var(--t),color var(--t);
 }
 .seg-btn:hover{border-color:var(--outline);color:var(--on-surface)}
 .seg-btn.on{border-color:transparent;background:var(--primary-container);color:var(--on-primary-container)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg label{
   border:1px solid var(--outline-variant);border-radius:var(--r-md);padding:12px 14px;cursor:pointer;
-  transition:border-color var(--t),background var(--t),border-radius 260ms var(--ease-spring);font-size:14px;
+  transition:border-color var(--t),background var(--t);font-size:14px;
 }
 .seg label:hover{border-color:var(--outline);background:var(--surface-container)}
 .seg label.on{border-color:transparent;background:var(--primary-container);color:var(--on-primary-container)}
@@ -755,12 +768,11 @@ select.input{
 /* ---------- 7f. cart lines ---------- */
 .citem{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .citem:last-child{border-bottom:0}
-.citem .cthumb{width:58px;height:58px;border-radius:var(--r-xs);background:var(--primary-container);display:grid;place-items:center;flex:0 0 auto}
+.citem .cthumb{width:58px;height:58px;border-radius:var(--r-xs);background:var(--primary-container);display:grid;place-items:center;flex:0 0 auto;transition:background var(--t),transform var(--t)}
 .citem .cthumb svg{width:26px;height:26px;color:var(--on-primary-container)}
 .citem .cmain{flex:1;min-width:0}
 .citem .cname{display:block;font-size:14.5px;font-weight:600;line-height:1.35;transition:color var(--t)}
 .citem .cname:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
-.citem .cthumb{transition:background var(--t),transform var(--t)}
 .citem .cthumb:hover{background:color-mix(in srgb,var(--primary-container) 70%,var(--surface-container-high));transform:scale(1.04)}
 .citem .cline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .qty-sm{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-full);background:var(--surface-container-high);overflow:hidden}
@@ -821,7 +833,7 @@ select.input{
   position:absolute;left:0;top:0;width:30px;height:30px;border-radius:var(--r-xs);
   background:var(--primary-container);color:var(--on-primary-container);
   display:grid;place-items:center;font-size:13px;font-weight:800;
-  transition:border-radius 300ms var(--ease-spring);
+  transition:border-radius 140ms var(--ease-standard);
 }
 .step:hover .n{border-radius:var(--r-full)}
 .step b{display:block;font-size:15px;font-weight:700}
@@ -835,7 +847,7 @@ select.input{
   transition:color var(--t),background var(--t),padding var(--t);
 }
 .acc-q:hover{color:var(--primary)}
-.acc-q svg{width:20px;height:20px;color:var(--ink-3);transition:transform 320ms var(--ease-spring),color var(--t)}
+.acc-q svg{width:20px;height:20px;color:var(--ink-3);transition:transform 240ms var(--ease-standard),color var(--t)}
 .acc-item.open .acc-q{color:var(--primary)}
 .acc-item.open .acc-q svg{transform:rotate(135deg);color:var(--primary)}
 .acc-a{display:none;padding:0 4px 20px;font-size:15px;color:var(--ink-2);line-height:1.7;max-width:68ch}
@@ -861,11 +873,30 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
 .ordline{display:flex;justify-content:space-between;gap:14px;font-size:14.5px}
 
 /* ---------- scroll surfaces: edge fade ---------- */
-.menu-body,.drawer-body,.modal-card,.sug{
+.menu-body,.drawer-body,.modal-card{
   --ft:0px;--fb:0px;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);
   mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);
 }
+
+/* page ka bottom fade — content achanak nahi katta */
+.pagefade{
+  position:fixed;left:0;right:0;bottom:0;height:6px;z-index:45;
+  background:linear-gradient(to top,
+    var(--surface) 0%,
+    color-mix(in srgb,var(--surface) 70%,transparent) 55%,
+    transparent 100%);
+  pointer-events:none;
+}
+
+/* search results ke peeche page blur */
+.sugscrim{
+  position:fixed;inset:0;z-index:55;pointer-events:none;
+  background:color-mix(in srgb,var(--surface-dim) 30%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(110%);backdrop-filter:blur(10px) saturate(110%);
+  opacity:0;transition:opacity 200ms linear;
+}
+.sugscrim.on{opacity:1}
 
 /* ---------- 7j. snackbars ---------- */
 .toasts{
@@ -924,11 +955,10 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
   .only-m{display:flex !important}
   .only-d{display:none !important}
   .hdr-row{grid-template-columns:auto 1fr auto auto;grid-template-areas:"menu brand loc cart" "search search search search";gap:8px;padding:9px 0 2px}
-  .hdr-actions{display:none !important}
   .hsearch{height:44px}
-  .hdr,.tabbar{background:var(--bar-bg);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px)}
   .hsearch input{font-size:16px}
   .wrap{padding:0 18px}
+  :root{--gutter:18px}
   .sec{padding:44px 0}
   .hero{padding:44px 0 40px}
   .hero .lead{font-size:16.5px}
@@ -965,11 +995,11 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
         <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z"/></svg>
       </button>
 
-      <a class="brand only-d" href="#/" aria-label="Tribhuwan Electronics home">
-        <span class="bname"><span>Tribhuwan</span><span>Electronics</span></span>
+      <a class="brand only-d" href="#/" aria-label="Tribhuvan Electronics home">
+        <span class="bname"><span>Tribhuvan</span><span>Electronics</span></span>
       </a>
 
-      <a class="brand-m only-m" href="#/" aria-label="Tribhuwan Electronics home"><span class="bm-main">Tribhuwan</span><span class="bm-sub">Electronics</span></a>
+      <a class="brand-m only-m" href="#/" aria-label="Tribhuvan Electronics home"><span class="bm-main">Tribhuvan</span><span class="bm-sub">Electronics</span></a>
 
       <button class="loc" id="locBtn" aria-label="Delivery location">
         <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm-28 74q-14-5-25-15-65-60-115-117t-83.5-110.5q-33.5-53.5-51-103T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 45-17.5 94.5t-51 103Q698-301 648-244T533-127q-11 10-25 15t-28 5q-14 0-28-5Zm28-448Zm56.5 56.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5Z"/></svg>
@@ -983,6 +1013,7 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
 
       <form class="hsearch" id="hForm" role="search">
         <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+        <span class="ph" aria-hidden="true">Search products, brands, services</span>
         <input id="hq" type="search" placeholder="Search products, brands, services" aria-label="Search" autocomplete="off">
         <button class="clr hide" id="hqClear" type="button" aria-label="Clear search">
           <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
@@ -999,7 +1030,7 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol fbrand">
-        <a class="fbrand-name" href="#/">Tribhuwan<span>Electronics</span></a>
+        <a class="fbrand-name" href="#/">Tribhuvan<span>Electronics</span></a>
         <p class="ftag">Electronics · Electrical · Repairs</p>
         <p class="faddr">Shop 12, Main Market Road<br>Near Bus Stand, Pune 411001</p>
       </div>
@@ -1007,7 +1038,7 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
       <div class="fcol">
         <h4>Contact</h4>
         <a href="tel:+919876543210">+91 98765 43210</a>
-        <a href="mailto:shop@Tribhuwan.example">shop@Tribhuwan.example</a>
+        <a href="mailto:shop@tribhuvan.example">shop@tribhuvan.example</a>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Main%20Market%20Road%20Pune" target="_blank" rel="noopener">Get directions</a>
         <p class="ftag mt-6">Mon–Sat 10am–9pm<br>Sun 11am–6pm</p>
       </div>
@@ -1022,10 +1053,10 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
     </div>
 
     <div class="fbottom">
-      <span>© 2026 Tribhuwan Electronics · GSTIN 27ABCDE1234F1Z5</span>
+      <span>© 2026 Tribhuvan Electronics · GSTIN 27ABCDE1234F1Z5</span>
       <span class="fmeta-row">
         <button id="resetBtn" class="link tiny">Reset demo data</button>
-        <span class="build" id="buildStamp">v7.1.0</span>
+        <span class="build" id="buildStamp">v10.2.0</span>
       </span>
     </div>
   </div>
@@ -1084,10 +1115,12 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
 </div>
 
 <div class="toasts" id="toasts"></div>
+<div class="pagefade" aria-hidden="true"></div>
+<div class="sugscrim" id="sugScrim" aria-hidden="true"></div>
 
 <script>
 /* =========================================================
-   Tribhuwan Electronics — demo data
+   Tribhuvan Electronics — demo data
    Edit products, categories, services and policies here.
    (Shop name lives in the header, footer and <title>.)
    ========================================================= */
@@ -1095,7 +1128,7 @@ body:not(.no-tabs) .sticky{top:calc(var(--hdr) + var(--tabs-h) + 20px)}}
 const STORE = {
   phone: "+91 98765 43210",
   whatsapp: "+91 98765 43210",
-  email: "shop@Tribhuwan.example",
+  email: "shop@tribhuvan.example",
   address: "Shop 12, Main Market Road, Near Bus Stand, Pune, Maharashtra 411001",
   gst: "27ABCDE1234F1Z5",
   mapsQuery: "Main Market Road Pune",
@@ -1363,7 +1396,7 @@ const SERVICE_PAGES = [
 ];
 
 /* ================= VoltFix v2 — app ================= */
-const BUILD = "v7.1.0 · 5 Dec 2026";
+const BUILD = "v10.2.0 · 6 Dec 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -2110,7 +2143,7 @@ function viewAbout() {
   <div class="wrap" style="max-width:720px">
     <div style="padding:16px 0 56px">
       <h1>About the shop</h1>
-      <p class="lead mt-16">Tribhuwan Electronics opened in 2017 as a two-table repair corner on Main Market Road. Customers kept asking where to buy the parts we were fitting, so a display counter appeared — and then the whole shop.</p>
+      <p class="lead mt-16">Tribhuvan Electronics opened in 2017 as a two-table repair corner on Main Market Road. Customers kept asking where to buy the parts we were fitting, so a display counter appeared — and then the whole shop.</p>
       <p class="lead mt-16">Today we sell new and refurbished electronics, full-house electrical material, and run a repair desk with chip-level phone work. What has not changed: the price is told before the work starts, and a repair that cannot be done costs nothing.</p>
       <div class="hr"></div>
       <div class="stack gap-10">
@@ -2295,8 +2328,12 @@ function bind() {
     const bar = $("#tabbarIn");
     const syncFades = () => {
       if (!bar) return;
-      bar.classList.toggle("show-l", strip.scrollLeft > 4);
-      bar.classList.toggle("show-r", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+      const max = strip.scrollWidth - strip.clientWidth;
+      const ramp = 4;                        /* fade turant full ho jaye */
+      const l = Math.min(1, strip.scrollLeft / ramp);
+      const r = Math.min(1, (max - strip.scrollLeft) / ramp);
+      bar.style.setProperty("--fl", l.toFixed(3));
+      bar.style.setProperty("--fr", r.toFixed(3));
     };
     strip.addEventListener("scroll", syncFades, { passive: true });
     window.addEventListener("resize", syncFades);
@@ -2386,8 +2423,14 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- search suggestions (header) ---------- */
-function hideSug() { const el = $("#sug"); if (el) el.classList.add("hide"); }
-function showSug() { const el = $("#sug"); if (el) el.classList.remove("hide"); }
+function hideSug() {
+  const el = $("#sug"); if (el) el.classList.add("hide");
+  $("#sugScrim")?.classList.remove("on");
+}
+function showSug() {
+  const el = $("#sug"); if (el) el.classList.remove("hide");
+  $("#sugScrim")?.classList.add("on");
+}
 function renderSuggest(q) {
   const body = $("#sug");
   if (!body) return;
@@ -2399,6 +2442,7 @@ function renderSuggest(q) {
   if (!hits.length && !cats.length && !svc.length) {
     body.innerHTML = `<div class="none">Nothing for “${esc(q)}”. Try “fan”, “wire” or “screen”.</div>`;
     showSug();
+    sizeSug();
     return;
   }
   body.innerHTML = [
@@ -2406,8 +2450,27 @@ function renderSuggest(q) {
     ...cats.map(c => `<a class="sres" href="#/c/${c.id}" data-sres><span class="thumb">${ico(c.icon)}</span><span><b>${esc(c.name)}</b><span>Category · ${PRODUCTS.filter(p => p.cat === c.id).length} products</span></span></a>`),
     ...svc.map(s => `<a class="sres" href="#/s/${s.slug}" data-sres><span class="thumb">${ico(s.icon)}</span><span><b>${esc(s.name)}</b><span>Service · ${esc(s.price)}</span></span></a>`)
   ].join("");
+  body.scrollTop = 0;
+  sizeSug();
   showSug();
 }
+
+/* card ki height content ke hisaab se — smooth shrink/grow */
+function sizeSug() {
+  const el = $("#sug");
+  if (!el) return;
+  const max = Math.min(window.innerHeight * 0.62, 440);
+  const prev = el.getBoundingClientRect().height;
+  el.style.height = "auto";
+  const h = Math.min(el.scrollHeight, max);
+  if (prev > 0 && Math.abs(prev - h) > 1) {
+    el.style.height = prev + "px";
+    void el.offsetHeight;                 /* reflow — transition trigger */
+  }
+  el.style.height = h + "px";
+  el.dispatchEvent(new Event("scroll"));  /* edge fade state turant sync */
+}
+window.addEventListener("resize", () => { if (!$("#sug")?.classList.contains("hide")) sizeSug(); }, { passive: true });
 
 /* ---------- forms ---------- */
 document.addEventListener("submit", e => {
@@ -2536,8 +2599,11 @@ function boot() {
 
   const hq = $("#hq");
   const hqClear = $("#hqClear");
+  const hForm = $("#hForm");
   hq.addEventListener("input", () => {
-    hqClear.classList.toggle("hide", !hq.value);
+    const has = !!hq.value;
+    hForm.classList.toggle("has-val", has);
+    hqClear.classList.remove("hide");
     renderSuggest(hq.value);
   });
   hq.addEventListener("focus", () => { if (hq.value.trim()) renderSuggest(hq.value); });
@@ -2552,11 +2618,16 @@ function boot() {
     }
     if (e.key === "Escape") { hideSug(); hq.blur(); }
   });
-  hqClear.addEventListener("click", () => { hq.value = ""; hqClear.classList.add("hide"); hideSug(); hq.focus(); });
+  hqClear.addEventListener("click", () => {
+    hq.value = ""; $("#hForm").classList.remove("has-val");
+    hideSug(); hq.focus();
+  });
   $("#hForm").addEventListener("submit", e => e.preventDefault());
-  $("#sug").addEventListener("click", e => { if (e.target.closest("a")) { hideSug(); hq.blur(); hq.value = ""; hqClear.classList.add("hide"); } });
+  $("#sug").addEventListener("click", e => {
+    if (e.target.closest("a")) { hideSug(); hq.blur(); hq.value = ""; $("#hForm").classList.remove("has-val"); }
+  });
   document.addEventListener("click", e => {
-    if (!e.target.closest(".hdr-search")) hideSug();
+    if (!e.target.closest(".hsearch")) hideSug();
   });
 
   document.addEventListener("keydown", e => {
@@ -2610,6 +2681,7 @@ document.addEventListener("DOMContentLoaded", boot);
 
   /* app-bar elevation + chrome that steps out of the way */
   var last = 0, queued = false;
+  var lastToggle = 0;
   function onScroll() {
     if (queued) return;
     queued = true;
@@ -2617,8 +2689,20 @@ document.addEventListener("DOMContentLoaded", boot);
       var y = window.scrollY || 0;
       var hdr = document.getElementById('hdr');
       if (hdr) hdr.classList.toggle('scrolled', y > 8);
-      if (y > 180 && y > last + 8) document.body.classList.add('tabs-hidden', 'nav-hidden');
-      else if (y < last - 8 || y < 96) document.body.classList.remove('tabs-hidden', 'nav-hidden');
+
+      /* hysteresis + cooldown: tez scroll par bar-bar hide/show nahi hoga */
+      var dy = y - last;
+      var now = Date.now();
+      var hidden = document.body.classList.contains('tabs-hidden');
+      if (now - lastToggle > 260) {
+        if (!hidden && y > 200 && dy > 16) {
+          document.body.classList.add('tabs-hidden', 'nav-hidden');
+          lastToggle = now;
+        } else if (hidden && (y < 120 || dy < -16)) {
+          document.body.classList.remove('tabs-hidden', 'nav-hidden');
+          lastToggle = now;
+        }
+      }
       last = y;
       queued = false;
     });
@@ -2629,8 +2713,10 @@ document.addEventListener("DOMContentLoaded", boot);
     if (!el || !el.style) return;
     var max = el.scrollHeight - el.clientHeight;
     var y = el.scrollTop || 0;
-    el.style.setProperty('--ft', y > 2 ? '22px' : '0px');
-    el.style.setProperty('--fb', (max - y) > 2 ? '22px' : '0px');
+    el.style.setProperty('--ft', y > 2 ? '8px' : '0px');
+    el.style.setProperty('--fb', (max - y) > 2 ? '8px' : '0px');
+    el.classList.toggle('can-up', y > 2);
+    el.classList.toggle('can-down', (max - y) > 2);
   }
   document.addEventListener('scroll', function (e) {
     var el = e.target;
